@@ -1,4 +1,4 @@
-# WindowFlex Test Report (1.0.0 to 1.2.0)
+# WindowFlex Test Report (1.0.0 to 1.3.0)
 
 Date: 2026-11-02. Machine: Windows 11 Pro 10.0.26300 x64, one monitor at 2560x1440, 96 DPI (100%), .NET SDK 10.0.403.
 
@@ -181,6 +181,20 @@ Tested with every application maximized. Brave ran on a throwaway profile; the u
   results. The passing runs above were made with the computer left alone.
 - **Not tested:** snapping across multiple monitors and at scaled DPI (unit tested only), snapping to other windows by hand, and the
   cursor scheme being restored after a crash in the middle of a drag (the reload at start is in code only).
+### Double-click maximize (1.3.0, tested 2026-12-26)
+
+| Test | Result |
+|---|---|
+| Unit tests (double-click detection, setting), 5 new | 288 of 288 passed |
+| Desktop tests, 2 new: double-click maximizes and again restores; a single click leaves a maximized window maximized | 17 of 17 passed, in each of 2 runs, with the computer left alone |
+| Real-application test with every window maximized | Title-bar drags restored and moved the window in all 8 applications; content points refused as before |
+
+- **Behaviour change:** a maximized window is restored only once the press turns into a drag (beyond the system drag threshold).
+  A plain Alt + right click no longer restores it, and edge zones apply only after a real drag.
+- **Test tool fix:** the compatibility test moved the cursor with `SetCursorPos`, which produces no mouse-hook event, so the engine never
+  saw a drag and the first maximized run reported "still maximized" everywhere. It now moves through `SendInput`, as a real mouse does
+  and as the desktop tests already did; with that, all title-bar drags restored the window.
+- **Not tested:** double-click with a changed move button or modifier, and on windows without a maximize button (they are left alone by design).
 ## Not tested
 
 | Requirement | Status |

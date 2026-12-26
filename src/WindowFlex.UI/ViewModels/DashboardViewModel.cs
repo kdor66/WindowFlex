@@ -120,14 +120,18 @@ public sealed class DashboardViewModel : ObservableObject, IDisposable
     // The cheat sheet shows only the snapping gestures that are switched on.
     public bool EdgeSnappingOn => _settings.Snap.EdgeSnapping;
     public bool EdgeZonesOn => _settings.Snap.EdgeZones;
+    public bool DoubleClickOn => _settings.Hotkeys.DoubleClickMaximize;
+    public string DoubleClickHotkeyText => string.Format(LocalizationService.GetString("Dashboard_DoubleClickFormat"), MoveHotkeyText);
 
     public void RefreshFromSettings()
     {
         OnPropertyChanged(nameof(IsEnabled));
         OnPropertyChanged(nameof(MoveHotkeyText));
+        OnPropertyChanged(nameof(DoubleClickHotkeyText));
         OnPropertyChanged(nameof(ResizeHotkeyText));
         OnPropertyChanged(nameof(EdgeSnappingOn));
         OnPropertyChanged(nameof(EdgeZonesOn));
+        OnPropertyChanged(nameof(DoubleClickOn));
     }
 
     private void ClearDecisions()
@@ -192,6 +196,7 @@ public sealed class DashboardViewModel : ObservableObject, IDisposable
 
         OnPropertyChanged(nameof(StateText));
         OnPropertyChanged(nameof(MoveHotkeyText));
+        OnPropertyChanged(nameof(DoubleClickHotkeyText));
         OnPropertyChanged(nameof(ResizeHotkeyText));
         foreach (var item in Decisions)
             item.RefreshLocalization();

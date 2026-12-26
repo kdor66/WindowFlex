@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- Double-click the move gesture (Alt + right mouse button by default) to maximize the window under the cursor, and again to
+  restore it. It follows the assigned move button and can be switched off under Hotkeys.
+- A plain click on a maximized window no longer restores it: the window is restored only once the press turns into a drag.
+  Edge zones likewise apply only after a real drag.
+
 ## 1.2.1
 
 - The Dashboard cheat sheet now explains snapping: snap to edges (Shift to move freely), half screen, quarter screen and maximize.

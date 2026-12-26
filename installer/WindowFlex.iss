@@ -1,10 +1,10 @@
 ; WindowFlex setup. Built by build.ps1:
-;   ISCC /DAppVersion=1.2.1 /DSourceDir=<publish dir> /DOutputDir=<dist> installer\WindowFlex.iss
+;   ISCC /DAppVersion=1.3.0 /DSourceDir=<publish dir> /DOutputDir=<dist> installer\WindowFlex.iss
 ; Code signing: pass /DSignCommand="signtool sign /sha1 <thumbprint> /fd sha256 /tr <timestamp url> /td sha256 $f"
 ; to ISCC. Unsigned builds stay unsigned and SmartScreen may warn; see README.
 
 #ifndef AppVersion
-  #define AppVersion "1.2.1"
+  #define AppVersion "1.3.0"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\artifacts\publish\setup"

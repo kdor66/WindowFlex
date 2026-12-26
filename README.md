@@ -7,6 +7,7 @@ Move and resize windows from inside the window, without reaching for its edges.
 | Alt + right mouse button + drag | Move the window |
 | Alt + left mouse button + drag | Resize from the nearest edge or corner |
 | Esc during a drag | Cancel and restore the window |
+| Double-click Alt + right mouse button | Maximize the window; double-click again to restore it |
 | Shift during a drag | Move freely, without snapping or edge zones |
 | Release a move at a screen edge | Left or right half; a corner gives a quarter, the top edge maximizes |
 
@@ -15,9 +16,9 @@ Alt + click on a button, text field, file or web page goes to the application as
 
 ## Install
 
-**Setup:** run `WindowFlex_Setup_1.2.1_x64.exe`. Installing for the current user needs no administrator rights.
+**Setup:** run `WindowFlex_Setup_1.3.0_x64.exe`. Installing for the current user needs no administrator rights.
 
-**Portable:** unzip `WindowFlex_Portable_1.2.1_x64.zip` into a writable folder and run `WindowFlex.exe`. Settings and logs
+**Portable:** unzip `WindowFlex_Portable_1.3.0_x64.zip` into a writable folder and run `WindowFlex.exe`. Settings and logs
 stay in that folder, because `WindowFlex.portable` sits next to the EXE. On first start the EXE also unpacks its native
 libraries to `%TEMP%\.net`, so a portable run is not completely free of traces.
 

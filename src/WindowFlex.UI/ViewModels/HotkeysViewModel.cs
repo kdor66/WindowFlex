@@ -103,6 +103,18 @@ public sealed class HotkeysViewModel : ObservableObject, IDisposable
         }
     }
 
+    public bool DoubleClickMaximize
+    {
+        get => _settings.Hotkeys.DoubleClickMaximize;
+        set
+        {
+            if (_settings.Hotkeys.DoubleClickMaximize == value) return;
+            _settings.Hotkeys.DoubleClickMaximize = value;
+            OnPropertyChanged();
+            _onSettingsChanged();
+        }
+    }
+
     public bool HasModifierError
     {
         get => _hasModifierError;

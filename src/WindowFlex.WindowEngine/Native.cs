@@ -39,6 +39,7 @@ internal static partial class Native
     [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] internal static partial bool ShowWindowAsync(nint window, int command);
     [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] internal static partial bool SetForegroundWindow(nint window);
     [LibraryImport("user32.dll")] internal static partial int GetSystemMetrics(int index);
+    [LibraryImport("user32.dll")] internal static partial uint GetDoubleClickTime();
     [LibraryImport("user32.dll")] internal static partial nint OpenInputDesktop(uint flags, [MarshalAs(UnmanagedType.Bool)] bool inherit, uint access);
     [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] internal static partial bool CloseDesktop(nint desktop);
 

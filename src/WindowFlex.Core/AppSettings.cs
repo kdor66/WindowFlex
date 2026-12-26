@@ -38,6 +38,9 @@ public sealed class HotkeySettings
     public ModifierKeys Modifiers { get; set; } = ModifierKeys.Alt;
     public MouseButtonKind ResizeButton { get; set; } = MouseButtonKind.Left;
     public MouseButtonKind MoveButton { get; set; } = MouseButtonKind.Right;
+
+    /// <summary>Double-clicking the move gesture maximizes the window, or restores it when it is maximized.</summary>
+    public bool DoubleClickMaximize { get; set; } = true;
     internal object ShallowCopy() => MemberwiseClone();
 }
 

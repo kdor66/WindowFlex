@@ -80,6 +80,12 @@
                 <StackPanel>
                     <TextBlock Text="{DynamicResource About_ReleaseNotesTitle}"
                                Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock Text="{DynamicResource About_Notes130Title}"
+                               FontWeight="SemiBold"
+                               Margin="0,4,0,4" />
+                    <TextBlock Text="{DynamicResource About_Notes130}"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,12" />
                     <TextBlock Text="{DynamicResource About_Notes121Title}"
                                FontWeight="SemiBold"
                                Margin="0,4,0,4" />

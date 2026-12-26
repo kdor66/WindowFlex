@@ -350,7 +350,19 @@ public sealed partial class CompatTests
         InputNative.SendInput(1, &input, Marshal.SizeOf<InputNative.Input>());
     }
 
-    private static void Move(int x, int y) => SetCursorPos(x, y);
+    /// <summary>Through SendInput like a real mouse: SetCursorPos produces no hook event, so the engine would never see the drag.</summary>
+    private static unsafe void Move(int x, int y)
+    {
+        int left = GetSystemMetrics(76), top = GetSystemMetrics(77), width = GetSystemMetrics(78), height = GetSystemMetrics(79);
+        InputNative.Input input = new() { Value = new() { Mouse = new()
+        {
+            X = (int)Math.Round((x - left) * 65535.0 / (width - 1)),
+            Y = (int)Math.Round((y - top) * 65535.0 / (height - 1)), Flags = 0xC001,
+        } } };
+        InputNative.SendInput(1, &input, Marshal.SizeOf<InputNative.Input>());
+    }
+
+    [DllImport("user32.dll")] private static extern int GetSystemMetrics(int index);
 
     private delegate bool EnumProc(nint window, nint data);
     [StructLayout(LayoutKind.Sequential)] private struct P { public int X, Y; }

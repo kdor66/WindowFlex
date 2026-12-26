@@ -49,6 +49,8 @@
     <sys:String x:Key="Dashboard_QuarterValue">Taşırken imleci ekranın bir köşesine dayayıp bırakın</sys:String>
     <sys:String x:Key="Dashboard_MaximizeLabel">Tam Ekran</sys:String>
     <sys:String x:Key="Dashboard_MaximizeValue">Taşırken imleci ekranın üst kenarına dayayıp bırakın</sys:String>
+    <sys:String x:Key="Dashboard_DoubleClickLabel">Tam Ekran / Eski Boyut</sys:String>
+    <sys:String x:Key="Dashboard_DoubleClickFormat">{0} ile çift tıklayın · tekrar çift tıklayınca eski boyuta döner</sys:String>
     <sys:String x:Key="Dashboard_SnapSettingsHint">Yapıştırma ve önizleme ayarları: Hareket Hassasiyeti ekranı.</sys:String>
     <sys:String x:Key="Dashboard_DecisionsTitle">Son Hareket Kararları (Son 20)</sys:String>
     <sys:String x:Key="Dashboard_DecisionsDesc">Bir pencere hareketinin neden kabul veya reddedildiğini doğrulamak için bu listeyi kullanın.</sys:String>
@@ -77,6 +79,7 @@
     <sys:String x:Key="Hotkeys_MouseButtonsDesc">Pencereleri taşımak ve boyutlandırmak için farklı fare düğmeleri seçin.</sys:String>
     <sys:String x:Key="Hotkeys_MoveButtonLabel">Pencere Taşıma Düğmesi</sys:String>
     <sys:String x:Key="Hotkeys_ResizeButtonLabel">Pencere Boyutlandırma Düğmesi</sys:String>
+    <sys:String x:Key="Hotkeys_DoubleClickMaximize">Taşıma düğmesine çift tıklayınca pencereyi tam ekran yap, tekrar çift tıklayınca eski boyutuna döndür</sys:String>
     <sys:String x:Key="MouseButton_Left">Sol Fare Düğmesi</sys:String>
     <sys:String x:Key="MouseButton_Right">Sağ Fare Düğmesi</sys:String>
     <sys:String x:Key="MouseButton_Middle">Orta Fare Düğmesi</sys:String>
@@ -177,6 +180,8 @@
     <sys:String x:Key="About_SettingsPathLabel">Ayar Dosyası Yolu</sys:String>
     <sys:String x:Key="About_LogDirectoryLabel">Günlük Klasörü Yolu</sys:String>
     <sys:String x:Key="About_ReleaseNotesTitle">Sürüm Notları</sys:String>
+    <sys:String x:Key="About_Notes130Title">1.3.0</sys:String>
+    <sys:String x:Key="About_Notes130" xml:space="preserve">• Taşıma kısayoluna (varsayılan Alt + sağ tuş) çift tıklayınca pencere tam ekran olur, tekrar çift tıklayınca eski boyutuna döner. Kısayollar ekranından kapatılabilir.&#10;• Büyütülmüş pencereye tek tık artık pencereyi küçültmez; pencere yalnızca gerçekten sürüklenince geri yüklenir.</sys:String>
     <sys:String x:Key="About_Notes121Title">1.2.1</sys:String>
     <sys:String x:Key="About_Notes121" xml:space="preserve">• Kontrol Paneli artık yapıştırmanın nasıl kullanılacağını gösteriyor: kenara yapıştırma (serbest taşımak için Shift), yarım ekran, çeyrek ekran ve tam ekran.</sys:String>
     <sys:String x:Key="About_Notes120Title">1.2.0</sys:String>

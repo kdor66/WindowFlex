@@ -207,6 +207,9 @@ internal sealed class WindowEngine : IWindowFlexEngine
         RectI[] monitors = [], snapWindows = [];
         SnapZone zone = SnapZone.None;
         bool feedbackOn = false;
+        // A maximized window is restored only once the press turns into a drag, so a plain click leaves it alone.
+        bool pendingRestore = false, moved = false, consumed = false;
+        var clicks = new DoubleClickTracker();
         try
         {
             while (!_stop)
@@ -226,7 +229,13 @@ internal sealed class WindowEngine : IWindowFlexEngine
                         handle = GestureMath.HandleFromPoint(start, target.Point, target.Settings.Motion.CenterCellResizesSymmetrically, out symmetric);
                         lastRequested = lastActual = null;
                         stableReads = 0;
-                        restoring = target.Maximized;
+                        restoring = false;
+                        pendingRestore = target.Maximized;
+                        moved = false;
+                        consumed = target.Kind == GestureKind.Move && target.Settings.Hotkeys.DoubleClickMaximize
+                            && clicks.Press(target.Window, target.Point, Environment.TickCount64, (int)Native.GetDoubleClickTime(),
+                                Native.GetSystemMetrics(36), Native.GetSystemMetrics(37));
+                        if (consumed) ToggleMaximize(target.Window);
                         restoreUntil = Environment.TickCount64 + 250;
                         endAfterRestore = false;
                         insets = Native.FrameInsets(target.Window, target.Rect);
@@ -234,9 +243,8 @@ internal sealed class WindowEngine : IWindowFlexEngine
                         var snap = target.Settings.Snap;
                         snapWindows = snap.EdgeSnapping && snap.SnapToWindows ? Native.SnapTargets(target.Window, ExcludedClasses) : [];
                         zone = SnapZone.None;
-                        if (target.Settings.Feedback.ChangeCursor) CursorFeedback.Apply(target.Kind, handle);
+                        if (target.Settings.Feedback.ChangeCursor && !consumed) CursorFeedback.Apply(target.Kind, handle);
                         feedbackOn = true;
-                        if (restoring) Native.ShowWindowAsync(target.Window, 9);
                         if (target.Settings.Motion.BringToFront) Native.SetForegroundWindow(target.Window);
                     }
                     if (command.End && active is not null)
@@ -244,8 +252,9 @@ internal sealed class WindowEngine : IWindowFlexEngine
                         if (!command.Cancel && restoring) { endAfterRestore = true; endPoint = command.Point; }
                         else
                         {
-                            if (command.Cancel) Restore(active, original);
-                            else { Move(command.Point); ApplyZone(); }
+                            bool untouched = pendingRestore || consumed;
+                            if (command.Cancel) { if (!untouched) Restore(active, original); }
+                            else if (!untouched) { Move(command.Point); ApplyZone(); }
                             active = null;
                             endAfterRestore = false;
                         }
@@ -257,9 +266,25 @@ internal sealed class WindowEngine : IWindowFlexEngine
                 if (desktop != 0) Native.CloseDesktop(desktop);
                 if (!Native.IsWindow(active.Window) || unsafeDesktop || InputNative.GetAsyncKeyState(0x1B) < 0)
                 {
-                    Restore(active, original);
+                    if (!pendingRestore && !consumed) Restore(active, original);
                     active = null;
                     _hook.Cancel();
+                    continue;
+                }
+                var cursor = _hook.LatestPoint;
+                if (!moved && (Math.Abs(cursor.X - active.Point.X) > Native.GetSystemMetrics(68) || Math.Abs(cursor.Y - active.Point.Y) > Native.GetSystemMetrics(69)))
+                {
+                    moved = true;
+                    clicks.Dragged();
+                }
+                if (consumed) continue;
+                if (pendingRestore)
+                {
+                    if (!moved) continue;
+                    pendingRestore = false;
+                    restoring = true;
+                    restoreUntil = Environment.TickCount64 + 250;
+                    Native.ShowWindowAsync(active.Window, 9);
                     continue;
                 }
                 if (restoring)
@@ -304,7 +329,7 @@ internal sealed class WindowEngine : IWindowFlexEngine
 
         void ApplyZone()
         {
-            if (active is not { Kind: GestureKind.Move } || zone == SnapZone.None) return;
+            if (active is not { Kind: GestureKind.Move } || zone == SnapZone.None || !moved) return;
             if (zone == SnapZone.Maximize) { Native.ShowWindowAsync(active.Window, 3); return; }
             var r = FromVisible(SnapMath.ZoneRect(zone, zoneWork));
             Native.SetWindowPos(active.Window, 0, r.Left, r.Top, r.Width, r.Height, 0x0004 | 0x0010 | 0x0200 | 0x4000);
@@ -363,6 +388,13 @@ internal sealed class WindowEngine : IWindowFlexEngine
             { _hook.Cancel(); return; }
             lastRequested = next;
         }
+    }
+
+    /// <summary>Maximizes, or restores a maximized window, like a double click on its title bar.</summary>
+    private static void ToggleMaximize(nint window)
+    {
+        if (Native.IsZoomed(window)) Native.ShowWindowAsync(window, 9);
+        else if ((Native.GetWindowLongPtr(window, -16).ToInt64() & 0x10000) != 0) Native.ShowWindowAsync(window, 3); // WS_MAXIMIZEBOX
     }
 
     private static void Restore(Target target, RectI original)

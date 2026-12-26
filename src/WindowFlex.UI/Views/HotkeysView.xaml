@@ -93,6 +93,10 @@
                                   SelectedValue="{Binding ResizeButton, Mode=TwoWay}"
                                   AutomationProperties.Name="{DynamicResource Hotkeys_ResizeButtonLabel}" />
                     </Grid>
+                    <CheckBox Content="{DynamicResource Hotkeys_DoubleClickMaximize}"
+                              IsChecked="{Binding DoubleClickMaximize, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Hotkeys_DoubleClickMaximize}"
+                              Margin="0,16,0,0" />
                 </StackPanel>
             </Border>
         </StackPanel>

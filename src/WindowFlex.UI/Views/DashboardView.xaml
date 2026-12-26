@@ -66,6 +66,7 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="220" />
@@ -185,6 +186,23 @@
                                 Padding="12,4"
                                 Margin="0,4,0,4">
                             <TextBlock Text="{DynamicResource Dashboard_MaximizeValue}" TextWrapping="Wrap" />
+                        </Border>
+
+                        <TextBlock Grid.Row="7" Grid.Column="0"
+                                   Text="{DynamicResource Dashboard_DoubleClickLabel}"
+                                   Visibility="{Binding DoubleClickOn, Converter={StaticResource BoolToVis}}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,8,16,8" />
+                        <Border Grid.Row="7" Grid.Column="1"
+                                Visibility="{Binding DoubleClickOn, Converter={StaticResource BoolToVis}}"
+                                HorizontalAlignment="Left"
+                                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="12,4"
+                                Margin="0,4,0,4">
+                            <TextBlock Text="{Binding DoubleClickHotkeyText}" TextWrapping="Wrap" />
                         </Border>
                     </Grid>
                     <TextBlock Text="{DynamicResource Dashboard_SnapSettingsHint}"
