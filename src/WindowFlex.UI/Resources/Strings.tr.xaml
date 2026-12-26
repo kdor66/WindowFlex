@@ -1,0 +1,171 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- Application & Window -->
+    <sys:String x:Key="App_Title">WindowFlex</sys:String>
+    <sys:String x:Key="App_Subtitle">Windows için Pencere Yöneticisi</sys:String>
+    <sys:String x:Key="App_SaveError">Ayarlar diske kaydedilemedi. Dosya izinlerini ve günlükleri kontrol edin.</sys:String>
+    <sys:String x:Key="App_AutoStartError">Windows oturum açma başlangıç kayıt defteri girdisi güncellenemedi.</sys:String>
+    <sys:String x:Key="App_OpenLogsError">Günlük klasörü açılamadı.</sys:String>
+    <sys:String x:Key="App_DismissError">Kapat</sys:String>
+
+    <!-- Navigation Rail -->
+    <sys:String x:Key="Nav_Dashboard">Kontrol Paneli</sys:String>
+    <sys:String x:Key="Nav_Hotkeys">Kısayollar</sys:String>
+    <sys:String x:Key="Nav_AppExceptions">Uygulama İstisnaları</sys:String>
+    <sys:String x:Key="Nav_Motion">Hareket Hassasiyeti</sys:String>
+    <sys:String x:Key="Nav_StartupTray">Başlangıç ve Tepsi</sys:String>
+    <sys:String x:Key="Nav_About">Hakkında</sys:String>
+
+    <!-- System Tray -->
+    <sys:String x:Key="Tray_Open">WindowFlex'i Aç</sys:String>
+    <sys:String x:Key="Tray_Enabled">WindowFlex'i Etkinleştir</sys:String>
+    <sys:String x:Key="Tray_Exit">Çıkış</sys:String>
+    <sys:String x:Key="Tray_TooltipFormat">WindowFlex — {0}</sys:String>
+
+    <!-- Engine States -->
+    <sys:String x:Key="State_Running">Çalışıyor</sys:String>
+    <sys:String x:Key="State_Paused">Duraklatıldı</sys:String>
+    <sys:String x:Key="State_Faulted">Hata Durumunda</sys:String>
+    <sys:String x:Key="State_Stopped">Durduruldu</sys:String>
+
+    <!-- Dashboard Screen -->
+    <sys:String x:Key="Dashboard_Title">Kontrol Paneli</sys:String>
+    <sys:String x:Key="Dashboard_Subtitle">Pencere yönetimini kontrol edin ve son hareket uyumluluk kararlarını inceleyin.</sys:String>
+    <sys:String x:Key="Dashboard_EnableTitle">WindowFlex'i Etkinleştir</sys:String>
+    <sys:String x:Key="Dashboard_EnableDesc">Yapılandırılmış değiştirici tuşları basılı tutarken fare hareketlerini işleyin.</sys:String>
+    <sys:String x:Key="Dashboard_EngineStatusLabel">Motor Durumu</sys:String>
+    <sys:String x:Key="Dashboard_CheatSheetTitle">Geçerli Hareket Kısayolları</sys:String>
+    <sys:String x:Key="Dashboard_MoveGestureLabel">Pencereyi Taşı</sys:String>
+    <sys:String x:Key="Dashboard_ResizeGestureLabel">Pencereyi Boyutlandır</sys:String>
+    <sys:String x:Key="Dashboard_CancelGestureLabel">Etkin Hareketi İptal Et</sys:String>
+    <sys:String x:Key="Dashboard_CancelGestureValue">Esc tuşu veya başka bir fare düğmesi</sys:String>
+    <sys:String x:Key="Dashboard_DecisionsTitle">Son Hareket Kararları (Son 20)</sys:String>
+    <sys:String x:Key="Dashboard_DecisionsDesc">Bir pencere hareketinin neden kabul veya reddedildiğini doğrulamak için bu listeyi kullanın.</sys:String>
+    <sys:String x:Key="Dashboard_ClearDecisions">Listeyi Temizle</sys:String>
+    <sys:String x:Key="Dashboard_ColTime">Saat</sys:String>
+    <sys:String x:Key="Dashboard_ColKind">Hareket</sys:String>
+    <sys:String x:Key="Dashboard_ColProcess">İşlem</sys:String>
+    <sys:String x:Key="Dashboard_ColResult">Sonuç</sys:String>
+    <sys:String x:Key="Dashboard_ColReason">Neden</sys:String>
+    <sys:String x:Key="Dashboard_NoDecisions">Henüz kaydedilmiş bir hareket yok. Uyumluluğu test etmek için değiştirici tuşu basılı tutup bir pencereye tıklayın.</sys:String>
+    <sys:String x:Key="Decision_Accepted">Kabul Edildi</sys:String>
+    <sys:String x:Key="Decision_Refused">Reddedildi</sys:String>
+    <sys:String x:Key="Gesture_Move">Taşıma</sys:String>
+    <sys:String x:Key="Gesture_Resize">Boyutlandırma</sys:String>
+
+    <!-- Hotkeys Screen -->
+    <sys:String x:Key="Hotkeys_Title">Kısayollar</sys:String>
+    <sys:String x:Key="Hotkeys_Subtitle">Pencereleri taşımak ve boyutlandırmak için kullanılan değiştirici tuşları ve fare düğmelerini seçin.</sys:String>
+    <sys:String x:Key="Hotkeys_ModifiersTitle">Değiştirici Tuşlar</sys:String>
+    <sys:String x:Key="Hotkeys_ModifiersDesc">Basılı tutulan değiştirici tuşlar seçiminizle birebir eşleşmelidir (örneğin Ctrl+Alt/AltGr yalnızca Alt hareketini tetiklemez).</sys:String>
+    <sys:String x:Key="Hotkeys_ModAlt">Alt</sys:String>
+    <sys:String x:Key="Hotkeys_ModCtrl">Ctrl</sys:String>
+    <sys:String x:Key="Hotkeys_ModShift">Shift</sys:String>
+    <sys:String x:Key="Hotkeys_ModWin">Win</sys:String>
+    <sys:String x:Key="Hotkeys_MouseButtonsTitle">Fare Düğmeleri</sys:String>
+    <sys:String x:Key="Hotkeys_MouseButtonsDesc">Pencereleri taşımak ve boyutlandırmak için farklı fare düğmeleri seçin.</sys:String>
+    <sys:String x:Key="Hotkeys_MoveButtonLabel">Pencere Taşıma Düğmesi</sys:String>
+    <sys:String x:Key="Hotkeys_ResizeButtonLabel">Pencere Boyutlandırma Düğmesi</sys:String>
+    <sys:String x:Key="MouseButton_Left">Sol Fare Düğmesi</sys:String>
+    <sys:String x:Key="MouseButton_Right">Sağ Fare Düğmesi</sys:String>
+    <sys:String x:Key="MouseButton_Middle">Orta Fare Düğmesi</sys:String>
+    <sys:String x:Key="Validation_ModifierRequired">En az bir değiştirici tuş (Alt, Ctrl, Shift veya Win) seçilmelidir.</sys:String>
+    <sys:String x:Key="Validation_ButtonsMustDiffer">Taşıma düğmesi ile Boyutlandırma düğmesi birbirinden farklı olmalıdır.</sys:String>
+
+    <!-- App Exceptions Screen -->
+    <sys:String x:Key="Exceptions_Title">Uygulama İstisnaları</sys:String>
+    <sys:String x:Key="Exceptions_Subtitle">Varsayılan algılama kurallarını ve uygulama bazlı profilleri yapılandırın.</sys:String>
+    <sys:String x:Key="Exceptions_DefaultModeTitle">Bilinmeyen Uygulamalar</sys:String>
+    <sys:String x:Key="Exceptions_DefaultModeDesc">Aşağıda özel bir profili bulunmayan tüm uygulamalara uygulanan algılama modu.</sys:String>
+    <sys:String x:Key="Exceptions_DefaultModeLabel">Varsayılan Algılama Modu</sys:String>
+    <sys:String x:Key="Exceptions_AllAppsAnywhere">Tüm uygulamalarda her yerde çalış</sys:String>
+    <sys:String x:Key="Exceptions_AllAppsAnywhereDesc">Yalnızca güvenli alanlardan değil, her pencerenin içindeki herhangi bir noktadan taşıyın ve boyutlandırın. Profili Devre Dışı olan uygulamalar hariç tutulur.</sys:String>
+    <sys:String x:Key="Exceptions_AllAppsAnywhereWarning">Kısayol tuşu basılıyken her tıklamayı WindowFlex alır, hiçbiri uygulamaya ulaşmaz. Aynı kısayolu kullanan özellikler çalışmaz; örneğin VS Code'da Alt + tık ile çoklu imleç. Bu tür uygulamaları aşağıda Devre Dışı yapın. Yönetici pencereleri, tam ekran pencereler ve Hareket ekranında değiştirilmedikçe büyütülmüş pencereler yine dokunulmadan kalır.</sys:String>
+    <sys:String x:Key="Exceptions_AddProfileTitle">Uygulama Profili Ekle</sys:String>
+    <sys:String x:Key="Exceptions_ProcessNameLabel">İşlem Adı (ör. notepad.exe)</sys:String>
+    <sys:String x:Key="Exceptions_AddTypedButton">İşlem Ekle</sys:String>
+    <sys:String x:Key="Exceptions_RunningProcessLabel">Veya görünür penceresi olan çalışan bir uygulama seçin</sys:String>
+    <sys:String x:Key="Exceptions_RefreshRunningButton">Yenile</sys:String>
+    <sys:String x:Key="Exceptions_AddRunningButton">Seçileni Ekle</sys:String>
+    <sys:String x:Key="Exceptions_ProfilesListTitle">Uygulama Profilleri</sys:String>
+    <sys:String x:Key="Exceptions_RemoveProfileButton">Profili Kaldır</sys:String>
+    <sys:String x:Key="Exceptions_NoProfileSelected">Kurallarını düzenlemek için listeden bir uygulama profili seçin.</sys:String>
+    <sys:String x:Key="Exceptions_ProfileSettingsTitle">Profil Ayarları</sys:String>
+    <sys:String x:Key="Exceptions_ProfileModeLabel">Algılama Modu</sys:String>
+    <sys:String x:Key="Exceptions_AnywhereWarning">Uyarı: Her Yerde (Anywhere) modunda, kısayol tuşu basılıyken bu uygulamanın içindeki herhangi bir yere yapılan tıklamalar WindowFlex tarafından yakalanır ve uygulamaya iletilmez.</sys:String>
+    <sys:String x:Key="Exceptions_AllowBlankListArea">Liste ve Ağaç görünümlerindeki boş alanlarda harekete izin ver</sys:String>
+    <sys:String x:Key="Exceptions_SafeZonesTitle">Özel Güvenli Bölgeler (96 DPI Piksel)</sys:String>
+    <sys:String x:Key="Exceptions_SafeZonesDesc">Pencere kenarları boyunca hareketlerin her zaman kabul edileceği güvenli şeritler tanımlayın.</sys:String>
+    <sys:String x:Key="Exceptions_ZoneEdgeLabel">Kenar</sys:String>
+    <sys:String x:Key="Exceptions_ZoneThicknessLabel">Kalınlık (DIP)</sys:String>
+    <sys:String x:Key="Exceptions_AddZoneButton">Güvenli Bölge Ekle</sys:String>
+    <sys:String x:Key="Exceptions_RemoveZoneButton">Kaldır</sys:String>
+    <sys:String x:Key="Exceptions_NoSafeZones">Bu profil için yapılandırılmış özel güvenli bölge yok.</sys:String>
+    <sys:String x:Key="DetectionMode_Disabled">Devre Dışı (Bu uygulamada asla çalışma)</sys:String>
+    <sys:String x:Key="DetectionMode_SafeZones">Güvenli Bölgeler (Başlık çubukları, kenarlıklar, güvenli alanlar)</sys:String>
+    <sys:String x:Key="DetectionMode_Anywhere">Her Yerde (Pencerenin her yerindeki tıklamaları yakala)</sys:String>
+    <sys:String x:Key="ZoneEdge_Top">Üst</sys:String>
+    <sys:String x:Key="ZoneEdge_Bottom">Alt</sys:String>
+    <sys:String x:Key="ZoneEdge_Left">Sol</sys:String>
+    <sys:String x:Key="ZoneEdge_Right">Sağ</sys:String>
+
+    <!-- Motion Sensitivity Screen -->
+    <sys:String x:Key="Motion_Title">Hareket Hassasiyeti</sys:String>
+    <sys:String x:Key="Motion_Subtitle">Pencere güncelleme sıklığını, imleç çarpanını ve geometri sınırlarını ince ayarlayın.</sys:String>
+    <sys:String x:Key="Motion_PerformanceTitle">Tepkisellik ve Hız</sys:String>
+    <sys:String x:Key="Motion_UpdateRateLabel">Güncelleme Hızı (Hz, 30–240)</sys:String>
+    <sys:String x:Key="Motion_UpdateRateDesc">Etkin bir hareket sırasında saniyedeki azami pencere konumu güncelleme sayısı.</sys:String>
+    <sys:String x:Key="Motion_SensitivityLabel">İmleç Hassasiyeti (0.25x–3.00x)</sys:String>
+    <sys:String x:Key="Motion_SensitivityDesc">Hareket başlangıç noktasından itibaren fare hareketine uygulanan çarpan.</sys:String>
+    <sys:String x:Key="Motion_BehaviorTitle">Pencere Davranışı</sys:String>
+    <sys:String x:Key="Motion_CenterSymmetric">3×3 ızgaranın orta hücresinden tutulduğunda merkezden simetrik olarak boyutlandır</sys:String>
+    <sys:String x:Key="Motion_ClampResize">Boyutlandırılan pencere kenarlarını monitör çalışma alanıyla sınırla</sys:String>
+    <sys:String x:Key="Motion_BringToFront">Hareket başladığında hedef pencereyi öne getir</sys:String>
+    <sys:String x:Key="Motion_MaximizedLabel">Tam Ekran (Büyütülmüş) Pencere Davranışı</sys:String>
+    <sys:String x:Key="Maximized_Ignore">Büyütülmüş pencereleri yoksay</sys:String>
+    <sys:String x:Key="Maximized_RestoreAndContinue">Pencereyi imleç altında eski boyutuna döndür ve harekete devam et</sys:String>
+    <sys:String x:Key="Motion_LimitsTitle">Boyut ve Görünürlük Sınırları (96 DPI'da)</sys:String>
+    <sys:String x:Key="Motion_MinVisibleLabel">Asgari Görünür Çalışma Alanı Payı (DIP, 8–400)</sys:String>
+    <sys:String x:Key="Motion_MinWidthLabel">Asgari Pencere Genişliği (DIP, 40–2000)</sys:String>
+    <sys:String x:Key="Motion_MinHeightLabel">Asgari Pencere Yüksekliği (DIP, 30–2000)</sys:String>
+
+    <!-- Startup and Tray Screen -->
+    <sys:String x:Key="Startup_Title">Başlangıç ve Tepsi</sys:String>
+    <sys:String x:Key="Startup_Subtitle">Windows oturum açma başlangıcını, sistem tepsisi davranışını, dili ve tanılama günlüklerini yönetin.</sys:String>
+    <sys:String x:Key="Startup_LoginTitle">Windows Başlangıcı ve Sistem Tepsisi</sys:String>
+    <sys:String x:Key="Startup_RunAtLogin">Windows'ta oturum açtığımda WindowFlex'i otomatik olarak çalıştır</sys:String>
+    <sys:String x:Key="Startup_StartMinimized">Sistem tepsisinde küçültülmüş olarak başlat (yalnızca oturum açılışındaki otomatik --tray başlatmaları için geçerlidir)</sys:String>
+    <sys:String x:Key="Startup_CloseToTray">Bu pencereyi kapatırken WindowFlex'i sistem tepsisinde çalışır durumda tut</sys:String>
+    <sys:String x:Key="Startup_LanguageTitle">Dil</sys:String>
+    <sys:String x:Key="Startup_LanguageLabel">Görüntüleme Dili</sys:String>
+    <sys:String x:Key="Lang_Auto">Otomatik (Windows dilini izle)</sys:String>
+    <sys:String x:Key="Lang_English">English</sys:String>
+    <sys:String x:Key="Lang_Turkish">Türkçe</sys:String>
+    <sys:String x:Key="Startup_DiagnosticsTitle">Tanılama</sys:String>
+    <sys:String x:Key="Startup_DiagnosticLogging">Ayrıntılı tanılama günlük kaydını etkinleştir (INFO düzeyi)</sys:String>
+    <sys:String x:Key="Startup_DiagnosticDesc">Günlükler, fare giriş gecikmesini etkilemeden eşzamansız olarak diske yazılır.</sys:String>
+    <sys:String x:Key="Startup_OpenLogsButton">Günlük Klasörünü Aç</sys:String>
+
+    <!-- About Screen -->
+    <sys:String x:Key="About_Title">WindowFlex Hakkında</sys:String>
+    <sys:String x:Key="About_Subtitle">Windows 10 ve Windows 11 için hafif, güvenli pencere taşıma ve boyutlandırma aracı.</sys:String>
+    <sys:String x:Key="About_InfoTitle">Uygulama Bilgileri</sys:String>
+    <sys:String x:Key="About_VersionLabel">Sürüm</sys:String>
+    <sys:String x:Key="About_ModeLabel">Çalışma Modu</sys:String>
+    <sys:String x:Key="About_ModeInstalled">Kurulu Mod (Roaming AppData)</sys:String>
+    <sys:String x:Key="About_ModePortable">Taşınabilir Mod (Yerel Klasör)</sys:String>
+    <sys:String x:Key="About_SettingsPathLabel">Ayar Dosyası Yolu</sys:String>
+    <sys:String x:Key="About_LogDirectoryLabel">Günlük Klasörü Yolu</sys:String>
+    <sys:String x:Key="About_ReleaseNotesTitle">Sürüm Notları</sys:String>
+    <sys:String x:Key="About_Notes110Title">1.1.0</sys:String>
+    <sys:String x:Key="About_Notes110" xml:space="preserve">• "Tüm uygulamalarda her yerde çalış" anahtarı: Devre Dışı olanlar hariç her uygulamada pencerenin her noktasından taşıma ve boyutlandırma.&#10;• Büyütülmüş pencereler artık geri yüklenip imleci takip ediyor; Esc pencereyi yeniden büyütür. Brave gibi büyütülmüş tarayıcılarda da çalışır.&#10;• 1.0.0'ın kaydettiği eski varsayılan büyütülmüş pencere ayarı bir kez yeni varsayılana çevrilir; diğer ayarlar korunur.&#10;• Düzeltildi: geri yüklenen pencere imlecin altına gelmiyordu.</sys:String>
+    <sys:String x:Key="About_Notes100Title">1.0.0</sys:String>
+    <sys:String x:Key="About_Notes100" xml:space="preserve">• İlk sürüm: Alt + sol sürükleme boyutlandırır, Alt + sağ sürükleme taşır.&#10;• Güvenli alan algılama: butona, metin alanına veya dosyaya yapılan tıklamalar uygulamaya bırakılır.&#10;• Uygulama profilleri, sistem tepsisi, oturum açılışında başlatma, Türkçe ve İngilizce arayüz.</sys:String>
+    <sys:String x:Key="About_UpdatesTitle">Güncellemeler</sys:String>
+    <sys:String x:Key="About_UpdatesNote">Bu sürümde otomatik güncelleme bulunmamaktadır. WindowFlex arka planda hiçbir ağ bağlantısı kurmaz; lütfen yeni sürümleri gerektiğinde elle yükleyin.</sys:String>
+    <sys:String x:Key="About_SmartScreenTitle">Windows SmartScreen ve İmzasız Derlemeler</sys:String>
+    <sys:String x:Key="About_SmartScreenNote">İmzasız derlemeler ticari bir kod imzalama sertifikası taşımadığından ilk çalıştırmada Windows Defender SmartScreen uyarısı ("Windows kişisel bilgisayarınızı korudu") gösterebilir. Bu derlemeyi güvenilir bir kaynaktan edindiyseniz "Ek bilgi" ve ardından "Yine de çalıştır" seçeneğini kullanabilirsiniz. Ayrıca Windows UIPI güvenlik modeli, standart yetkili işlemlerin Yönetici (yükseltilmiş) pencerelerini taşımasını veya boyutlandırmasını engeller.</sys:String>
+
+</ResourceDictionary>

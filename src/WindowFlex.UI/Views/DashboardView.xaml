@@ -1,0 +1,194 @@
+<UserControl x:Class="WindowFlex.UI.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AutomationProperties.Name="{DynamicResource Nav_Dashboard}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  Padding="24">
+        <StackPanel MaxWidth="920" HorizontalAlignment="Stretch">
+            <TextBlock Text="{DynamicResource Dashboard_Title}"
+                       Style="{StaticResource PageTitleTextStyle}" />
+            <TextBlock Text="{DynamicResource Dashboard_Subtitle}"
+                       Style="{StaticResource PageSubtitleTextStyle}" />
+
+            <!-- Master Enable & Engine State Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,16,0" VerticalAlignment="Center">
+                        <CheckBox IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                  FontSize="16"
+                                  FontWeight="SemiBold"
+                                  Content="{DynamicResource Dashboard_EnableTitle}"
+                                  AutomationProperties.Name="{DynamicResource Dashboard_EnableTitle}"
+                                  Margin="0,0,0,8" />
+                        <TextBlock Text="{DynamicResource Dashboard_EnableDesc}"
+                                   Style="{StaticResource SecondaryTextStyle}"
+                                   Margin="28,0,0,0" />
+                    </StackPanel>
+
+                    <Border Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Background="{DynamicResource ControlFillColorDefaultBrush}"
+                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="16,12">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Dashboard_EngineStatusLabel}"
+                                       Style="{StaticResource SecondaryTextStyle}"
+                                       Margin="0,0,0,4" />
+                            <TextBlock Text="{Binding StateText}"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       AutomationProperties.Name="{DynamicResource Dashboard_EngineStatusLabel}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Gesture Cheat Sheet Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Dashboard_CheatSheetTitle}"
+                               Style="{StaticResource CardTitleTextStyle}" />
+
+                    <Grid Margin="0,8,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                   Text="{DynamicResource Dashboard_MoveGestureLabel}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,8,16,8" />
+                        <Border Grid.Row="0" Grid.Column="1"
+                                HorizontalAlignment="Left"
+                                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="12,4"
+                                Margin="0,4,0,4">
+                            <TextBlock Text="{Binding MoveHotkeyText}"
+                                       FontWeight="SemiBold" />
+                        </Border>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0"
+                                   Text="{DynamicResource Dashboard_ResizeGestureLabel}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,8,16,8" />
+                        <Border Grid.Row="1" Grid.Column="1"
+                                HorizontalAlignment="Left"
+                                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="12,4"
+                                Margin="0,4,0,4">
+                            <TextBlock Text="{Binding ResizeHotkeyText}"
+                                       FontWeight="SemiBold" />
+                        </Border>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0"
+                                   Text="{DynamicResource Dashboard_CancelGestureLabel}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,8,16,8" />
+                        <Border Grid.Row="2" Grid.Column="1"
+                                HorizontalAlignment="Left"
+                                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="12,4"
+                                Margin="0,4,0,4">
+                            <TextBlock Text="{DynamicResource Dashboard_CancelGestureValue}" />
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Recent Gesture Decisions Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                            <TextBlock Text="{DynamicResource Dashboard_DecisionsTitle}"
+                                       Style="{StaticResource CardTitleTextStyle}" />
+                            <TextBlock Text="{DynamicResource Dashboard_DecisionsDesc}"
+                                       Style="{StaticResource SecondaryTextStyle}" />
+                        </StackPanel>
+
+                        <Button Grid.Column="1"
+                                VerticalAlignment="Top"
+                                Content="{DynamicResource Dashboard_ClearDecisions}"
+                                Command="{Binding ClearDecisionsCommand}"
+                                AutomationProperties.Name="{DynamicResource Dashboard_ClearDecisions}"
+                                Padding="12,6" />
+                    </Grid>
+
+                    <DataGrid ItemsSource="{Binding Decisions}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              CanUserReorderColumns="False"
+                              HeadersVisibility="Column"
+                              SelectionMode="Single"
+                              GridLinesVisibility="Horizontal"
+                              MinHeight="180"
+                              MaxHeight="360"
+                              AutomationProperties.Name="{DynamicResource Dashboard_DecisionsTitle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding TimeText}" Width="110">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Dashboard_ColTime}" />
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding KindText}" Width="120">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Dashboard_ColKind}" />
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding ProcessName}" Width="160">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Dashboard_ColProcess}" />
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding AcceptedText}" Width="110">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Dashboard_ColResult}" />
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Reason}" Width="*">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Dashboard_ColReason}" />
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Text="{DynamicResource Dashboard_NoDecisions}"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               Visibility="{Binding HasNoDecisions, Converter={StaticResource BoolToVis}}"
+                               Margin="0,12,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

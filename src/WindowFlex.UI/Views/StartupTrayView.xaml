@@ -1,0 +1,85 @@
+<UserControl x:Class="WindowFlex.UI.Views.StartupTrayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AutomationProperties.Name="{DynamicResource Nav_StartupTray}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  Padding="24">
+        <StackPanel MaxWidth="920" HorizontalAlignment="Stretch">
+            <TextBlock Text="{DynamicResource Startup_Title}"
+                       Style="{StaticResource PageTitleTextStyle}" />
+            <TextBlock Text="{DynamicResource Startup_Subtitle}"
+                       Style="{StaticResource PageSubtitleTextStyle}" />
+
+            <!-- Windows Startup & System Tray Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Startup_LoginTitle}"
+                               Style="{StaticResource CardTitleTextStyle}" />
+
+                    <CheckBox Content="{DynamicResource Startup_RunAtLogin}"
+                              IsChecked="{Binding RunAtLogin, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Startup_RunAtLogin}"
+                              Margin="0,8,0,12" />
+
+                    <CheckBox Content="{DynamicResource Startup_StartMinimized}"
+                              IsChecked="{Binding StartMinimizedToTray, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Startup_StartMinimized}"
+                              Margin="0,0,0,12" />
+
+                    <CheckBox Content="{DynamicResource Startup_CloseToTray}"
+                              IsChecked="{Binding CloseToTray, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Startup_CloseToTray}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Language Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Startup_LanguageTitle}"
+                               Style="{StaticResource CardTitleTextStyle}" />
+
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="280" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0"
+                                   Text="{DynamicResource Startup_LanguageLabel}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,16,0" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding LanguageOptions}"
+                                  SelectedValuePath="Value"
+                                  DisplayMemberPath="DisplayName"
+                                  SelectedValue="{Binding Language, Mode=TwoWay}"
+                                  AutomationProperties.Name="{DynamicResource Startup_LanguageLabel}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Diagnostics Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Startup_DiagnosticsTitle}"
+                               Style="{StaticResource CardTitleTextStyle}" />
+
+                    <CheckBox Content="{DynamicResource Startup_DiagnosticLogging}"
+                              IsChecked="{Binding DiagnosticLogging, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Startup_DiagnosticLogging}"
+                              Margin="0,8,0,4" />
+                    <TextBlock Text="{DynamicResource Startup_DiagnosticDesc}"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               Margin="28,0,0,16" />
+
+                    <Button Content="{DynamicResource Startup_OpenLogsButton}"
+                            Command="{Binding OpenLogsFolderCommand}"
+                            AutomationProperties.Name="{DynamicResource Startup_OpenLogsButton}"
+                            HorizontalAlignment="Left"
+                            Padding="16,8" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

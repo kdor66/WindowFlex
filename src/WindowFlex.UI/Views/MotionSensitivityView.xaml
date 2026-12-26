@@ -1,0 +1,211 @@
+<UserControl x:Class="WindowFlex.UI.Views.MotionSensitivityView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AutomationProperties.Name="{DynamicResource Nav_Motion}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  Padding="24">
+        <StackPanel MaxWidth="920" HorizontalAlignment="Stretch">
+            <TextBlock Text="{DynamicResource Motion_Title}"
+                       Style="{StaticResource PageTitleTextStyle}" />
+            <TextBlock Text="{DynamicResource Motion_Subtitle}"
+                       Style="{StaticResource PageSubtitleTextStyle}" />
+
+            <!-- Responsiveness & Speed Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Motion_PerformanceTitle}"
+                               Style="{StaticResource CardTitleTextStyle}" />
+
+                    <!-- UpdateRateHz (30-240) -->
+                    <TextBlock Text="{DynamicResource Motion_UpdateRateLabel}"
+                               FontWeight="SemiBold"
+                               Margin="0,8,0,4" />
+                    <TextBlock Text="{DynamicResource Motion_UpdateRateDesc}"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               Margin="0,0,0,8" />
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="80" />
+                        </Grid.ColumnDefinitions>
+                        <Slider Grid.Column="0"
+                                Minimum="30"
+                                Maximum="240"
+                                SmallChange="5"
+                                LargeChange="30"
+                                Value="{Binding UpdateRateHz, Mode=TwoWay}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{DynamicResource Motion_UpdateRateLabel}"
+                                Margin="0,0,16,0" />
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding UpdateRateHz, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{DynamicResource Motion_UpdateRateLabel}"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 Padding="6,4" />
+                    </Grid>
+
+                    <!-- Sensitivity (0.25-3.0) -->
+                    <TextBlock Text="{DynamicResource Motion_SensitivityLabel}"
+                               FontWeight="SemiBold"
+                               Margin="0,4,0,4" />
+                    <TextBlock Text="{DynamicResource Motion_SensitivityDesc}"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               Margin="0,0,0,8" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="80" />
+                        </Grid.ColumnDefinitions>
+                        <Slider Grid.Column="0"
+                                Minimum="0.25"
+                                Maximum="3.0"
+                                SmallChange="0.05"
+                                LargeChange="0.25"
+                                TickFrequency="0.05"
+                                IsSnapToTickEnabled="True"
+                                Value="{Binding Sensitivity, Mode=TwoWay}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{DynamicResource Motion_SensitivityLabel}"
+                                Margin="0,0,16,0" />
+                        <Border Grid.Column="1"
+                                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="6,4">
+                            <TextBlock Text="{Binding SensitivityText}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontWeight="SemiBold" />
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Window Behavior Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Motion_BehaviorTitle}"
+                               Style="{StaticResource CardTitleTextStyle}" />
+
+                    <CheckBox Content="{DynamicResource Motion_CenterSymmetric}"
+                              IsChecked="{Binding CenterCellResizesSymmetrically, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Motion_CenterSymmetric}"
+                              Margin="0,8,0,12" />
+
+                    <CheckBox Content="{DynamicResource Motion_ClampResize}"
+                              IsChecked="{Binding ClampResizeToWorkArea, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Motion_ClampResize}"
+                              Margin="0,0,0,12" />
+
+                    <CheckBox Content="{DynamicResource Motion_BringToFront}"
+                              IsChecked="{Binding BringToFront, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Motion_BringToFront}"
+                              Margin="0,0,0,16" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="240" />
+                            <ColumnDefinition Width="*" MaxWidth="420" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0"
+                                   Text="{DynamicResource Motion_MaximizedLabel}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,16,0" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding MaximizedOptions}"
+                                  SelectedValuePath="Value"
+                                  DisplayMemberPath="DisplayName"
+                                  SelectedValue="{Binding Maximized, Mode=TwoWay}"
+                                  AutomationProperties.Name="{DynamicResource Motion_MaximizedLabel}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Size & Visibility Limits Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Motion_LimitsTitle}"
+                               Style="{StaticResource CardTitleTextStyle}" />
+
+                    <!-- MinVisibleDip (8-400) -->
+                    <TextBlock Text="{DynamicResource Motion_MinVisibleLabel}"
+                               Margin="0,8,0,4" />
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="80" />
+                        </Grid.ColumnDefinitions>
+                        <Slider Grid.Column="0"
+                                Minimum="8"
+                                Maximum="400"
+                                SmallChange="4"
+                                LargeChange="24"
+                                Value="{Binding MinVisibleDip, Mode=TwoWay}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{DynamicResource Motion_MinVisibleLabel}"
+                                Margin="0,0,16,0" />
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding MinVisibleDip, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{DynamicResource Motion_MinVisibleLabel}"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 Padding="6,4" />
+                    </Grid>
+
+                    <!-- MinWidthDip (40-2000) -->
+                    <TextBlock Text="{DynamicResource Motion_MinWidthLabel}"
+                               Margin="0,0,0,4" />
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="80" />
+                        </Grid.ColumnDefinitions>
+                        <Slider Grid.Column="0"
+                                Minimum="40"
+                                Maximum="2000"
+                                SmallChange="10"
+                                LargeChange="100"
+                                Value="{Binding MinWidthDip, Mode=TwoWay}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{DynamicResource Motion_MinWidthLabel}"
+                                Margin="0,0,16,0" />
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding MinWidthDip, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{DynamicResource Motion_MinWidthLabel}"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 Padding="6,4" />
+                    </Grid>
+
+                    <!-- MinHeightDip (30-2000) -->
+                    <TextBlock Text="{DynamicResource Motion_MinHeightLabel}"
+                               Margin="0,0,0,4" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="80" />
+                        </Grid.ColumnDefinitions>
+                        <Slider Grid.Column="0"
+                                Minimum="30"
+                                Maximum="2000"
+                                SmallChange="10"
+                                LargeChange="100"
+                                Value="{Binding MinHeightDip, Mode=TwoWay}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{DynamicResource Motion_MinHeightLabel}"
+                                Margin="0,0,16,0" />
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding MinHeightDip, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{DynamicResource Motion_MinHeightLabel}"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 Padding="6,4" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

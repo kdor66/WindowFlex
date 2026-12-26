@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>WindowFlex.WindowEngine</RootNamespace>
+    <!-- System.Windows.Automation (UIAutomationClient) lives in the WindowsDesktop WPF framework. -->
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WindowFlex.Core\WindowFlex.Core.csproj" />
+    <ProjectReference Include="..\WindowFlex.InputManager\WindowFlex.InputManager.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>WindowFlex.UI</RootNamespace>
+    <AssemblyName>WindowFlex</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms is used only for NotifyIcon, which re-adds itself on TaskbarCreated (Explorer restart). -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+    <AutoreleasePoolSupport>false</AutoreleasePoolSupport>
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <ApplicationIcon>Assets\WindowFlex.ico</ApplicationIcon>
+    <!-- WPF built-in Fluent theme (Application.ThemeMode) is marked experimental. -->
+    <NoWarn>$(NoWarn);WPF0001;WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\WindowFlex.ico" />
+    <Resource Include="Assets\WindowFlexOff.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WindowFlex.Core\WindowFlex.Core.csproj" />
+    <ProjectReference Include="..\WindowFlex.Settings\WindowFlex.Settings.csproj" />
+    <ProjectReference Include="..\WindowFlex.WindowEngine\WindowFlex.WindowEngine.csproj" />
+  </ItemGroup>
+</Project>

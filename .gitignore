@@ -1,0 +1,7 @@
+artifacts/
+bin/
+obj/
+*.user
+.vs/
+# Packages are published as GitHub release assets, not committed.
+dist/

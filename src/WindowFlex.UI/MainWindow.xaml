@@ -1,0 +1,137 @@
+<Window x:Class="WindowFlex.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:WindowFlex.UI.ViewModels"
+        xmlns:views="clr-namespace:WindowFlex.UI.Views"
+        Title="{DynamicResource App_Title}"
+        Width="980"
+        Height="680"
+        MinWidth="760"
+        MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        AutomationProperties.Name="{DynamicResource App_Title}">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:HotkeysViewModel}">
+            <views:HotkeysView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AppExceptionsViewModel}">
+            <views:AppExceptionsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MotionSensitivityViewModel}">
+            <views:MotionSensitivityView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StartupTrayViewModel}">
+            <views:StartupTrayView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AboutViewModel}">
+            <views:AboutView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Navigation Rail -->
+        <Border Grid.Column="0"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="0,0,1,0"
+                Padding="12,20,12,16">
+            <DockPanel LastChildFill="False"
+                       KeyboardNavigation.TabNavigation="Local">
+                <!-- Brand Header -->
+                <StackPanel DockPanel.Dock="Top" Margin="8,0,8,20">
+                    <TextBlock Text="{DynamicResource App_Title}"
+                               FontSize="20"
+                               FontWeight="Bold" />
+                    <TextBlock Text="{DynamicResource App_Subtitle}"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               Margin="0,4,0,0" />
+                </StackPanel>
+
+                <!-- Primary Navigation Items -->
+                <StackPanel DockPanel.Dock="Top">
+                    <RadioButton GroupName="MainNav"
+                                 Style="{StaticResource NavRailRadioButtonStyle}"
+                                 Content="{DynamicResource Nav_Dashboard}"
+                                 IsChecked="{Binding IsDashboardSelected, Mode=TwoWay}"
+                                 AutomationProperties.Name="{DynamicResource Nav_Dashboard}" />
+                    <RadioButton GroupName="MainNav"
+                                 Style="{StaticResource NavRailRadioButtonStyle}"
+                                 Content="{DynamicResource Nav_Hotkeys}"
+                                 IsChecked="{Binding IsHotkeysSelected, Mode=TwoWay}"
+                                 AutomationProperties.Name="{DynamicResource Nav_Hotkeys}" />
+                    <RadioButton GroupName="MainNav"
+                                 Style="{StaticResource NavRailRadioButtonStyle}"
+                                 Content="{DynamicResource Nav_AppExceptions}"
+                                 IsChecked="{Binding IsAppExceptionsSelected, Mode=TwoWay}"
+                                 AutomationProperties.Name="{DynamicResource Nav_AppExceptions}" />
+                    <RadioButton GroupName="MainNav"
+                                 Style="{StaticResource NavRailRadioButtonStyle}"
+                                 Content="{DynamicResource Nav_Motion}"
+                                 IsChecked="{Binding IsMotionSelected, Mode=TwoWay}"
+                                 AutomationProperties.Name="{DynamicResource Nav_Motion}" />
+                    <RadioButton GroupName="MainNav"
+                                 Style="{StaticResource NavRailRadioButtonStyle}"
+                                 Content="{DynamicResource Nav_StartupTray}"
+                                 IsChecked="{Binding IsStartupTraySelected, Mode=TwoWay}"
+                                 AutomationProperties.Name="{DynamicResource Nav_StartupTray}" />
+                </StackPanel>
+
+                <!-- Footer Navigation Item (About) -->
+                <StackPanel DockPanel.Dock="Bottom">
+                    <RadioButton GroupName="MainNav"
+                                 Style="{StaticResource NavRailRadioButtonStyle}"
+                                 Content="{DynamicResource Nav_About}"
+                                 IsChecked="{Binding IsAboutSelected, Mode=TwoWay}"
+                                 AutomationProperties.Name="{DynamicResource Nav_About}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Right Content Pane -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Save / Action Error Banner -->
+            <Border Grid.Row="0"
+                    Style="{StaticResource WarningBorderStyle}"
+                    Margin="24,16,24,0"
+                    Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding ErrorMessage}"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                               Margin="0,0,12,0" />
+                    <Button Grid.Column="1"
+                            Content="{DynamicResource App_DismissError}"
+                            Command="{Binding DismissErrorCommand}"
+                            AutomationProperties.Name="{DynamicResource App_DismissError}"
+                            Padding="12,4" />
+                </Grid>
+            </Border>
+
+            <!-- Active Screen Content -->
+            <ContentControl Grid.Row="1"
+                            Content="{Binding CurrentViewModel}"
+                            Focusable="False" />
+        </Grid>
+    </Grid>
+</Window>

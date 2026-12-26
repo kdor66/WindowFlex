@@ -1,0 +1,100 @@
+<UserControl x:Class="WindowFlex.UI.Views.HotkeysView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AutomationProperties.Name="{DynamicResource Nav_Hotkeys}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  Padding="24">
+        <StackPanel MaxWidth="920" HorizontalAlignment="Stretch">
+            <TextBlock Text="{DynamicResource Hotkeys_Title}"
+                       Style="{StaticResource PageTitleTextStyle}" />
+            <TextBlock Text="{DynamicResource Hotkeys_Subtitle}"
+                       Style="{StaticResource PageSubtitleTextStyle}" />
+
+            <!-- Inline Validation Banner -->
+            <Border Style="{StaticResource WarningBorderStyle}"
+                    Visibility="{Binding HasValidationError, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="{Binding ValidationMessage}"
+                           FontWeight="SemiBold"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            </Border>
+
+            <!-- Modifier Keys Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Hotkeys_ModifiersTitle}"
+                               Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock Text="{DynamicResource Hotkeys_ModifiersDesc}"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               Margin="0,0,0,16" />
+
+                    <WrapPanel Orientation="Horizontal">
+                        <CheckBox Content="{DynamicResource Hotkeys_ModAlt}"
+                                  IsChecked="{Binding Alt, Mode=TwoWay}"
+                                  AutomationProperties.Name="{DynamicResource Hotkeys_ModAlt}"
+                                  Margin="0,0,24,8" />
+                        <CheckBox Content="{DynamicResource Hotkeys_ModCtrl}"
+                                  IsChecked="{Binding Ctrl, Mode=TwoWay}"
+                                  AutomationProperties.Name="{DynamicResource Hotkeys_ModCtrl}"
+                                  Margin="0,0,24,8" />
+                        <CheckBox Content="{DynamicResource Hotkeys_ModShift}"
+                                  IsChecked="{Binding Shift, Mode=TwoWay}"
+                                  AutomationProperties.Name="{DynamicResource Hotkeys_ModShift}"
+                                  Margin="0,0,24,8" />
+                        <CheckBox Content="{DynamicResource Hotkeys_ModWin}"
+                                  IsChecked="{Binding Win, Mode=TwoWay}"
+                                  AutomationProperties.Name="{DynamicResource Hotkeys_ModWin}"
+                                  Margin="0,0,24,8" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Mouse Buttons Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Hotkeys_MouseButtonsTitle}"
+                               Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock Text="{DynamicResource Hotkeys_MouseButtonsDesc}"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               Margin="0,0,0,16" />
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="240" />
+                            <ColumnDefinition Width="280" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                   Text="{DynamicResource Hotkeys_MoveButtonLabel}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,16,12" />
+                        <ComboBox Grid.Row="0" Grid.Column="1"
+                                  ItemsSource="{Binding MouseButtonOptions}"
+                                  SelectedValuePath="Value"
+                                  DisplayMemberPath="DisplayName"
+                                  SelectedValue="{Binding MoveButton, Mode=TwoWay}"
+                                  AutomationProperties.Name="{DynamicResource Hotkeys_MoveButtonLabel}"
+                                  Margin="0,0,0,12" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0"
+                                   Text="{DynamicResource Hotkeys_ResizeButtonLabel}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,16,0" />
+                        <ComboBox Grid.Row="1" Grid.Column="1"
+                                  ItemsSource="{Binding MouseButtonOptions}"
+                                  SelectedValuePath="Value"
+                                  DisplayMemberPath="DisplayName"
+                                  SelectedValue="{Binding ResizeButton, Mode=TwoWay}"
+                                  AutomationProperties.Name="{DynamicResource Hotkeys_ResizeButtonLabel}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

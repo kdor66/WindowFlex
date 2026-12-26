@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WindowFlex.Core/WindowFlex.Core.csproj" />
+    <Project Path="src/WindowFlex.InputManager/WindowFlex.InputManager.csproj" />
+    <Project Path="src/WindowFlex.Settings/WindowFlex.Settings.csproj" />
+    <Project Path="src/WindowFlex.UI/WindowFlex.UI.csproj" />
+    <Project Path="src/WindowFlex.WindowEngine/WindowFlex.WindowEngine.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WindowFlex.Tests/WindowFlex.Tests.csproj" />
+  </Folder>
+</Solution>

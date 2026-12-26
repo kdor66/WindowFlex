@@ -1,0 +1,171 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- Application & Window -->
+    <sys:String x:Key="App_Title">WindowFlex</sys:String>
+    <sys:String x:Key="App_Subtitle">Window Manager for Windows</sys:String>
+    <sys:String x:Key="App_SaveError">Settings could not be saved to disk. Check file permissions and logs.</sys:String>
+    <sys:String x:Key="App_AutoStartError">Could not update the Windows login startup registry entry.</sys:String>
+    <sys:String x:Key="App_OpenLogsError">Could not open the logs folder.</sys:String>
+    <sys:String x:Key="App_DismissError">Dismiss</sys:String>
+
+    <!-- Navigation Rail -->
+    <sys:String x:Key="Nav_Dashboard">Dashboard</sys:String>
+    <sys:String x:Key="Nav_Hotkeys">Hotkeys</sys:String>
+    <sys:String x:Key="Nav_AppExceptions">App Exceptions</sys:String>
+    <sys:String x:Key="Nav_Motion">Motion Sensitivity</sys:String>
+    <sys:String x:Key="Nav_StartupTray">Startup &amp; Tray</sys:String>
+    <sys:String x:Key="Nav_About">About</sys:String>
+
+    <!-- System Tray -->
+    <sys:String x:Key="Tray_Open">Open WindowFlex</sys:String>
+    <sys:String x:Key="Tray_Enabled">Enable WindowFlex</sys:String>
+    <sys:String x:Key="Tray_Exit">Exit</sys:String>
+    <sys:String x:Key="Tray_TooltipFormat">WindowFlex — {0}</sys:String>
+
+    <!-- Engine States -->
+    <sys:String x:Key="State_Running">Running</sys:String>
+    <sys:String x:Key="State_Paused">Paused</sys:String>
+    <sys:String x:Key="State_Faulted">Faulted</sys:String>
+    <sys:String x:Key="State_Stopped">Stopped</sys:String>
+
+    <!-- Dashboard Screen -->
+    <sys:String x:Key="Dashboard_Title">Dashboard</sys:String>
+    <sys:String x:Key="Dashboard_Subtitle">Control window management and inspect recent gesture compatibility decisions.</sys:String>
+    <sys:String x:Key="Dashboard_EnableTitle">Enable WindowFlex</sys:String>
+    <sys:String x:Key="Dashboard_EnableDesc">Process mouse gestures while holding your configured modifier keys.</sys:String>
+    <sys:String x:Key="Dashboard_EngineStatusLabel">Engine Status</sys:String>
+    <sys:String x:Key="Dashboard_CheatSheetTitle">Current Gesture Hotkeys</sys:String>
+    <sys:String x:Key="Dashboard_MoveGestureLabel">Move Window</sys:String>
+    <sys:String x:Key="Dashboard_ResizeGestureLabel">Resize Window</sys:String>
+    <sys:String x:Key="Dashboard_CancelGestureLabel">Cancel Active Gesture</sys:String>
+    <sys:String x:Key="Dashboard_CancelGestureValue">Esc or press another mouse button</sys:String>
+    <sys:String x:Key="Dashboard_DecisionsTitle">Recent Gesture Decisions (Last 20)</sys:String>
+    <sys:String x:Key="Dashboard_DecisionsDesc">Use this list to verify why a window gesture was accepted or refused.</sys:String>
+    <sys:String x:Key="Dashboard_ClearDecisions">Clear List</sys:String>
+    <sys:String x:Key="Dashboard_ColTime">Time</sys:String>
+    <sys:String x:Key="Dashboard_ColKind">Gesture</sys:String>
+    <sys:String x:Key="Dashboard_ColProcess">Process</sys:String>
+    <sys:String x:Key="Dashboard_ColResult">Result</sys:String>
+    <sys:String x:Key="Dashboard_ColReason">Reason</sys:String>
+    <sys:String x:Key="Dashboard_NoDecisions">No gestures recorded yet. Hold your modifier key and click a window to test compatibility.</sys:String>
+    <sys:String x:Key="Decision_Accepted">Accepted</sys:String>
+    <sys:String x:Key="Decision_Refused">Refused</sys:String>
+    <sys:String x:Key="Gesture_Move">Move</sys:String>
+    <sys:String x:Key="Gesture_Resize">Resize</sys:String>
+
+    <!-- Hotkeys Screen -->
+    <sys:String x:Key="Hotkeys_Title">Hotkeys</sys:String>
+    <sys:String x:Key="Hotkeys_Subtitle">Choose the modifier keys and mouse buttons used to move and resize windows.</sys:String>
+    <sys:String x:Key="Hotkeys_ModifiersTitle">Modifier Keys</sys:String>
+    <sys:String x:Key="Hotkeys_ModifiersDesc">Held modifiers must match your selection exactly (for example, Ctrl+Alt/AltGr will not trigger an Alt-only gesture).</sys:String>
+    <sys:String x:Key="Hotkeys_ModAlt">Alt</sys:String>
+    <sys:String x:Key="Hotkeys_ModCtrl">Ctrl</sys:String>
+    <sys:String x:Key="Hotkeys_ModShift">Shift</sys:String>
+    <sys:String x:Key="Hotkeys_ModWin">Win</sys:String>
+    <sys:String x:Key="Hotkeys_MouseButtonsTitle">Mouse Buttons</sys:String>
+    <sys:String x:Key="Hotkeys_MouseButtonsDesc">Select distinct mouse buttons for moving and resizing windows.</sys:String>
+    <sys:String x:Key="Hotkeys_MoveButtonLabel">Move Window Button</sys:String>
+    <sys:String x:Key="Hotkeys_ResizeButtonLabel">Resize Window Button</sys:String>
+    <sys:String x:Key="MouseButton_Left">Left Mouse Button</sys:String>
+    <sys:String x:Key="MouseButton_Right">Right Mouse Button</sys:String>
+    <sys:String x:Key="MouseButton_Middle">Middle Mouse Button</sys:String>
+    <sys:String x:Key="Validation_ModifierRequired">At least one modifier key (Alt, Ctrl, Shift, or Win) must be selected.</sys:String>
+    <sys:String x:Key="Validation_ButtonsMustDiffer">Move button and Resize button must be different.</sys:String>
+
+    <!-- App Exceptions Screen -->
+    <sys:String x:Key="Exceptions_Title">App Exceptions</sys:String>
+    <sys:String x:Key="Exceptions_Subtitle">Configure default detection rules and per-application profiles.</sys:String>
+    <sys:String x:Key="Exceptions_AllAppsAnywhere">Work anywhere in every application</sys:String>
+    <sys:String x:Key="Exceptions_AllAppsAnywhereDesc">Move and resize from any point inside any window, not only from safe areas. Applications whose profile is set to Disabled stay excluded.</sys:String>
+    <sys:String x:Key="Exceptions_AllAppsAnywhereWarning">While the hotkey is held, every click is taken by WindowFlex and none reaches the application. Features that use the same hotkey stop working, for example Alt + click for multiple cursors in VS Code. Set such applications to Disabled below. Administrator windows, fullscreen windows and, unless changed under Motion, maximized windows are still left alone.</sys:String>
+    <sys:String x:Key="Exceptions_DefaultModeTitle">Unknown Applications</sys:String>
+    <sys:String x:Key="Exceptions_DefaultModeDesc">Detection mode applied to any application that does not have a specific profile below.</sys:String>
+    <sys:String x:Key="Exceptions_DefaultModeLabel">Default Detection Mode</sys:String>
+    <sys:String x:Key="Exceptions_AddProfileTitle">Add Application Profile</sys:String>
+    <sys:String x:Key="Exceptions_ProcessNameLabel">Process Name (e.g. notepad.exe)</sys:String>
+    <sys:String x:Key="Exceptions_AddTypedButton">Add Process</sys:String>
+    <sys:String x:Key="Exceptions_RunningProcessLabel">Or pick a running application with a visible window</sys:String>
+    <sys:String x:Key="Exceptions_RefreshRunningButton">Refresh</sys:String>
+    <sys:String x:Key="Exceptions_AddRunningButton">Add Selected</sys:String>
+    <sys:String x:Key="Exceptions_ProfilesListTitle">Application Profiles</sys:String>
+    <sys:String x:Key="Exceptions_RemoveProfileButton">Remove Profile</sys:String>
+    <sys:String x:Key="Exceptions_NoProfileSelected">Select an application profile from the list to edit its rules.</sys:String>
+    <sys:String x:Key="Exceptions_ProfileSettingsTitle">Profile Settings</sys:String>
+    <sys:String x:Key="Exceptions_ProfileModeLabel">Detection Mode</sys:String>
+    <sys:String x:Key="Exceptions_AnywhereWarning">Warning: In Anywhere mode, holding the hotkey and clicking anywhere inside this application will be captured by WindowFlex and will not reach the application.</sys:String>
+    <sys:String x:Key="Exceptions_AllowBlankListArea">Allow gestures on empty space in Lists and Trees</sys:String>
+    <sys:String x:Key="Exceptions_SafeZonesTitle">Custom Safe Zones (96 DPI Pixels)</sys:String>
+    <sys:String x:Key="Exceptions_SafeZonesDesc">Define safe bands along window edges where gestures are always accepted.</sys:String>
+    <sys:String x:Key="Exceptions_ZoneEdgeLabel">Edge</sys:String>
+    <sys:String x:Key="Exceptions_ZoneThicknessLabel">Thickness (DIP)</sys:String>
+    <sys:String x:Key="Exceptions_AddZoneButton">Add Safe Zone</sys:String>
+    <sys:String x:Key="Exceptions_RemoveZoneButton">Remove</sys:String>
+    <sys:String x:Key="Exceptions_NoSafeZones">No custom safe zones configured for this profile.</sys:String>
+    <sys:String x:Key="DetectionMode_Disabled">Disabled (Never act on this app)</sys:String>
+    <sys:String x:Key="DetectionMode_SafeZones">Safe Zones (Title bars, borders, safe areas)</sys:String>
+    <sys:String x:Key="DetectionMode_Anywhere">Anywhere (Capture clicks anywhere in window)</sys:String>
+    <sys:String x:Key="ZoneEdge_Top">Top</sys:String>
+    <sys:String x:Key="ZoneEdge_Bottom">Bottom</sys:String>
+    <sys:String x:Key="ZoneEdge_Left">Left</sys:String>
+    <sys:String x:Key="ZoneEdge_Right">Right</sys:String>
+
+    <!-- Motion Sensitivity Screen -->
+    <sys:String x:Key="Motion_Title">Motion Sensitivity</sys:String>
+    <sys:String x:Key="Motion_Subtitle">Fine-tune window update frequency, cursor delta multiplier, and geometry constraints.</sys:String>
+    <sys:String x:Key="Motion_PerformanceTitle">Responsiveness &amp; Speed</sys:String>
+    <sys:String x:Key="Motion_UpdateRateLabel">Update Rate (Hz, 30–240)</sys:String>
+    <sys:String x:Key="Motion_UpdateRateDesc">Maximum window position updates per second during an active gesture.</sys:String>
+    <sys:String x:Key="Motion_SensitivityLabel">Cursor Sensitivity (0.25x–3.00x)</sys:String>
+    <sys:String x:Key="Motion_SensitivityDesc">Multiplier applied to mouse movement from the gesture start point.</sys:String>
+    <sys:String x:Key="Motion_BehaviorTitle">Window Behavior</sys:String>
+    <sys:String x:Key="Motion_CenterSymmetric">Resize symmetrically from center when grabbing the middle cell of the 3×3 grid</sys:String>
+    <sys:String x:Key="Motion_ClampResize">Clamp resized window edges to the monitor work area</sys:String>
+    <sys:String x:Key="Motion_BringToFront">Bring target window to front when a gesture starts</sys:String>
+    <sys:String x:Key="Motion_MaximizedLabel">Maximized Window Behavior</sys:String>
+    <sys:String x:Key="Maximized_Ignore">Ignore maximized windows</sys:String>
+    <sys:String x:Key="Maximized_RestoreAndContinue">Restore window under cursor and continue gesture</sys:String>
+    <sys:String x:Key="Motion_LimitsTitle">Size &amp; Visibility Limits (at 96 DPI)</sys:String>
+    <sys:String x:Key="Motion_MinVisibleLabel">Minimum Visible Work Area Margin (DIP, 8–400)</sys:String>
+    <sys:String x:Key="Motion_MinWidthLabel">Minimum Window Width (DIP, 40–2000)</sys:String>
+    <sys:String x:Key="Motion_MinHeightLabel">Minimum Window Height (DIP, 30–2000)</sys:String>
+
+    <!-- Startup and Tray Screen -->
+    <sys:String x:Key="Startup_Title">Startup &amp; Tray</sys:String>
+    <sys:String x:Key="Startup_Subtitle">Manage Windows login startup, system tray behavior, language, and diagnostic logs.</sys:String>
+    <sys:String x:Key="Startup_LoginTitle">Windows Startup &amp; System Tray</sys:String>
+    <sys:String x:Key="Startup_RunAtLogin">Run WindowFlex automatically when I sign in to Windows</sys:String>
+    <sys:String x:Key="Startup_StartMinimized">Start minimized in the system tray (applies only to automatic --tray launches at login)</sys:String>
+    <sys:String x:Key="Startup_CloseToTray">Keep WindowFlex running in the system tray when closing this window</sys:String>
+    <sys:String x:Key="Startup_LanguageTitle">Language</sys:String>
+    <sys:String x:Key="Startup_LanguageLabel">Display Language</sys:String>
+    <sys:String x:Key="Lang_Auto">Auto (Follow Windows language)</sys:String>
+    <sys:String x:Key="Lang_English">English</sys:String>
+    <sys:String x:Key="Lang_Turkish">Türkçe</sys:String>
+    <sys:String x:Key="Startup_DiagnosticsTitle">Diagnostics</sys:String>
+    <sys:String x:Key="Startup_DiagnosticLogging">Enable verbose diagnostic logging (INFO level)</sys:String>
+    <sys:String x:Key="Startup_DiagnosticDesc">Logs are written asynchronously to disk without affecting mouse input latency.</sys:String>
+    <sys:String x:Key="Startup_OpenLogsButton">Open Logs Folder</sys:String>
+
+    <!-- About Screen -->
+    <sys:String x:Key="About_Title">About WindowFlex</sys:String>
+    <sys:String x:Key="About_Subtitle">Lightweight, safe window moving and resizing for Windows 10 and Windows 11.</sys:String>
+    <sys:String x:Key="About_InfoTitle">Application Information</sys:String>
+    <sys:String x:Key="About_VersionLabel">Version</sys:String>
+    <sys:String x:Key="About_ModeLabel">Deployment Mode</sys:String>
+    <sys:String x:Key="About_ModeInstalled">Installed Mode (Roaming AppData)</sys:String>
+    <sys:String x:Key="About_ModePortable">Portable Mode (Local Folder)</sys:String>
+    <sys:String x:Key="About_SettingsPathLabel">Settings File Path</sys:String>
+    <sys:String x:Key="About_LogDirectoryLabel">Logs Folder Path</sys:String>
+    <sys:String x:Key="About_ReleaseNotesTitle">Release Notes</sys:String>
+    <sys:String x:Key="About_Notes110Title">1.1.0</sys:String>
+    <sys:String x:Key="About_Notes110" xml:space="preserve">• "Work anywhere in every application" switch: move and resize from any point inside any window, except applications set to Disabled.&#10;• Maximized windows now restore and follow the cursor; Esc maximizes them again. This also makes maximized browsers such as Brave work.&#10;• The old default for maximized windows saved by 1.0.0 is moved to the new default once; other settings are kept.&#10;• Fixed: a restored window did not land under the cursor.</sys:String>
+    <sys:String x:Key="About_Notes100Title">1.0.0</sys:String>
+    <sys:String x:Key="About_Notes100" xml:space="preserve">• First release: Alt + left drag resizes, Alt + right drag moves.&#10;• Safe-area detection: clicks on buttons, text fields and files are left to the application.&#10;• Application profiles, tray icon, start at sign-in, English and Turkish interface.</sys:String>
+    <sys:String x:Key="About_UpdatesTitle">Updates</sys:String>
+    <sys:String x:Key="About_UpdatesNote">Automatic updates are not included in this version. WindowFlex makes no background network connections; please install newer releases manually when needed.</sys:String>
+    <sys:String x:Key="About_SmartScreenTitle">Windows SmartScreen &amp; Unsigned Builds</sys:String>
+    <sys:String x:Key="About_SmartScreenNote">Unsigned builds may trigger a Windows Defender SmartScreen warning ("Windows protected your PC") on first launch because they do not carry a commercial code-signing certificate. If you obtained this build from a trusted source, choose "More info" and then "Run anyway". Note that Windows UIPI also prevents standard-privilege processes from moving or resizing Administrator (elevated) windows.</sys:String>
+
+</ResourceDictionary>
