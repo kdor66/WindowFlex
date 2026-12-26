@@ -11,6 +11,8 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <Version>1.2.0</Version>
+    <!-- Packages are often built before the commit that releases them, so a git hash here would name the wrong commit. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>WindowFlex</Product>
     <Company>WindowFlex</Company>
     <Copyright>Copyright (c) 2026 WindowFlex</Copyright>
