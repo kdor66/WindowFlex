@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- The Dashboard cheat sheet now explains snapping: snap to edges (Shift to move freely), half screen, quarter screen and maximize.
+  Each line shows only while its feature is switched on.
+
 ## 1.2.0
 
 - Snapping: while moving or resizing, window edges snap to screen edges and to the edges of other windows. Hold Shift to move freely.

@@ -117,11 +117,17 @@ public sealed class DashboardViewModel : ObservableObject, IDisposable
 
     public bool HasNoDecisions => Decisions.Count == 0;
 
+    // The cheat sheet shows only the snapping gestures that are switched on.
+    public bool EdgeSnappingOn => _settings.Snap.EdgeSnapping;
+    public bool EdgeZonesOn => _settings.Snap.EdgeZones;
+
     public void RefreshFromSettings()
     {
         OnPropertyChanged(nameof(IsEnabled));
         OnPropertyChanged(nameof(MoveHotkeyText));
         OnPropertyChanged(nameof(ResizeHotkeyText));
+        OnPropertyChanged(nameof(EdgeSnappingOn));
+        OnPropertyChanged(nameof(EdgeZonesOn));
     }
 
     private void ClearDecisions()

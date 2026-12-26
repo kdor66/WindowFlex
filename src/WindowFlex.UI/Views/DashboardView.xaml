@@ -62,6 +62,10 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="220" />
@@ -114,7 +118,78 @@
                                 Margin="0,4,0,4">
                             <TextBlock Text="{DynamicResource Dashboard_CancelGestureValue}" />
                         </Border>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0"
+                                   Text="{DynamicResource Dashboard_SnapLabel}"
+                                   Visibility="{Binding EdgeSnappingOn, Converter={StaticResource BoolToVis}}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,8,16,8" />
+                        <Border Grid.Row="3" Grid.Column="1"
+                                Visibility="{Binding EdgeSnappingOn, Converter={StaticResource BoolToVis}}"
+                                HorizontalAlignment="Left"
+                                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="12,4"
+                                Margin="0,4,0,4">
+                            <TextBlock Text="{DynamicResource Dashboard_SnapValue}" TextWrapping="Wrap" />
+                        </Border>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0"
+                                   Text="{DynamicResource Dashboard_HalfLabel}"
+                                   Visibility="{Binding EdgeZonesOn, Converter={StaticResource BoolToVis}}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,8,16,8" />
+                        <Border Grid.Row="4" Grid.Column="1"
+                                Visibility="{Binding EdgeZonesOn, Converter={StaticResource BoolToVis}}"
+                                HorizontalAlignment="Left"
+                                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="12,4"
+                                Margin="0,4,0,4">
+                            <TextBlock Text="{DynamicResource Dashboard_HalfValue}" TextWrapping="Wrap" />
+                        </Border>
+
+                        <TextBlock Grid.Row="5" Grid.Column="0"
+                                   Text="{DynamicResource Dashboard_QuarterLabel}"
+                                   Visibility="{Binding EdgeZonesOn, Converter={StaticResource BoolToVis}}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,8,16,8" />
+                        <Border Grid.Row="5" Grid.Column="1"
+                                Visibility="{Binding EdgeZonesOn, Converter={StaticResource BoolToVis}}"
+                                HorizontalAlignment="Left"
+                                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="12,4"
+                                Margin="0,4,0,4">
+                            <TextBlock Text="{DynamicResource Dashboard_QuarterValue}" TextWrapping="Wrap" />
+                        </Border>
+
+                        <TextBlock Grid.Row="6" Grid.Column="0"
+                                   Text="{DynamicResource Dashboard_MaximizeLabel}"
+                                   Visibility="{Binding EdgeZonesOn, Converter={StaticResource BoolToVis}}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,8,16,8" />
+                        <Border Grid.Row="6" Grid.Column="1"
+                                Visibility="{Binding EdgeZonesOn, Converter={StaticResource BoolToVis}}"
+                                HorizontalAlignment="Left"
+                                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="12,4"
+                                Margin="0,4,0,4">
+                            <TextBlock Text="{DynamicResource Dashboard_MaximizeValue}" TextWrapping="Wrap" />
+                        </Border>
                     </Grid>
+                    <TextBlock Text="{DynamicResource Dashboard_SnapSettingsHint}"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               Margin="0,8,0,0" />
                 </StackPanel>
             </Border>
 

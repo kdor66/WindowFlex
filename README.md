@@ -15,9 +15,9 @@ Alt + click on a button, text field, file or web page goes to the application as
 
 ## Install
 
-**Setup:** run `WindowFlex_Setup_1.2.0_x64.exe`. Installing for the current user needs no administrator rights.
+**Setup:** run `WindowFlex_Setup_1.2.1_x64.exe`. Installing for the current user needs no administrator rights.
 
-**Portable:** unzip `WindowFlex_Portable_1.2.0_x64.zip` into a writable folder and run `WindowFlex.exe`. Settings and logs
+**Portable:** unzip `WindowFlex_Portable_1.2.1_x64.zip` into a writable folder and run `WindowFlex.exe`. Settings and logs
 stay in that folder, because `WindowFlex.portable` sits next to the EXE. On first start the EXE also unpacks its native
 libraries to `%TEMP%\.net`, so a portable run is not completely free of traces.
 

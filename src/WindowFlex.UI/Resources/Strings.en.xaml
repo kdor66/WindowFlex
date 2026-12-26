@@ -41,6 +41,15 @@
     <sys:String x:Key="Dashboard_ResizeGestureLabel">Resize Window</sys:String>
     <sys:String x:Key="Dashboard_CancelGestureLabel">Cancel Active Gesture</sys:String>
     <sys:String x:Key="Dashboard_CancelGestureValue">Esc or press another mouse button</sys:String>
+    <sys:String x:Key="Dashboard_SnapLabel">Snap to Edges</sys:String>
+    <sys:String x:Key="Dashboard_SnapValue">While moving, bring the window near a screen or window edge · hold Shift to move freely</sys:String>
+    <sys:String x:Key="Dashboard_HalfLabel">Half Screen</sys:String>
+    <sys:String x:Key="Dashboard_HalfValue">While moving, push the cursor to the left or right screen edge and release</sys:String>
+    <sys:String x:Key="Dashboard_QuarterLabel">Quarter Screen</sys:String>
+    <sys:String x:Key="Dashboard_QuarterValue">While moving, push the cursor into a screen corner and release</sys:String>
+    <sys:String x:Key="Dashboard_MaximizeLabel">Maximize</sys:String>
+    <sys:String x:Key="Dashboard_MaximizeValue">While moving, push the cursor to the top screen edge and release</sys:String>
+    <sys:String x:Key="Dashboard_SnapSettingsHint">Snapping and preview settings are on the Motion Sensitivity screen.</sys:String>
     <sys:String x:Key="Dashboard_DecisionsTitle">Recent Gesture Decisions (Last 20)</sys:String>
     <sys:String x:Key="Dashboard_DecisionsDesc">Use this list to verify why a window gesture was accepted or refused.</sys:String>
     <sys:String x:Key="Dashboard_ClearDecisions">Clear List</sys:String>
@@ -168,6 +177,8 @@
     <sys:String x:Key="About_SettingsPathLabel">Settings File Path</sys:String>
     <sys:String x:Key="About_LogDirectoryLabel">Logs Folder Path</sys:String>
     <sys:String x:Key="About_ReleaseNotesTitle">Release Notes</sys:String>
+    <sys:String x:Key="About_Notes121Title">1.2.1</sys:String>
+    <sys:String x:Key="About_Notes121" xml:space="preserve">• The Dashboard now shows how to use snapping: snap to edges (Shift to move freely), half screen, quarter screen and maximize.</sys:String>
     <sys:String x:Key="About_Notes120Title">1.2.0</sys:String>
     <sys:String x:Key="About_Notes120" xml:space="preserve">• Snapping: window edges snap to screen edges and to other windows while moving or resizing. Hold Shift to move freely.&#10;• Release at the left or right screen edge for half the screen, at a corner for a quarter, at the top to maximize. A preview shows where the window will go.&#10;• The cursor shows the move or resize arrow, and the window size is shown next to it while resizing.</sys:String>
     <sys:String x:Key="About_Notes110Title">1.1.0</sys:String>
