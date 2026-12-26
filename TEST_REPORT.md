@@ -1,4 +1,4 @@
-# WindowFlex Test Report (1.0.0 and 1.1.0)
+# WindowFlex Test Report (1.0.0 to 1.2.0)
 
 Date: 2026-11-02. Machine: Windows 11 Pro 10.0.26300 x64, one monitor at 2560x1440, 96 DPI (100%), .NET SDK 10.0.403.
 
@@ -164,6 +164,23 @@ Tested with every application maximized. Brave ran on a throwaway profile; the u
   With the user's copy stopped, none of 2 full compatibility runs and 5 desktop runs had a missing decision. Real-input tests now skip while another
   WindowFlex runs. One instance per user session is enforced, so this does not occur in normal use.
 - **Known defect, not fixed:** combo box items report their class name, not their text, to UI Automation, so screen readers cannot read the options.
+### Snapping and visual feedback (1.2.0, tested 2026-12-26)
+
+| Test | Result |
+|---|---|
+| Unit tests (snapping, zones, settings), 17 new | 283 of 283 passed |
+| Desktop tests, 4 new: left-edge release gives the left half, magnetic edge, Shift moves freely, resize label shows the visible size | 15 of 15 passed, in each of 2 runs |
+| Screenshots taken during the tests | Resize arrow and the label "566 × 423" next to the cursor; translucent blue preview over the left half |
+| Real-application test | Same results as 1.1.0 in all 8 applications. Run before the overlay fix below, which does not touch that path |
+
+- **Defect found and fixed:** the overlay's window class is registered once per process but was bound to the first overlay's
+  callback. A second engine in the same process crashed it (callback on a garbage-collected delegate). The window procedure is
+  now static and routes each window to its overlay; windows are destroyed on dispose. The app creates one engine, so this would
+  not show in normal use; the test suite, which creates many, found it.
+- **Test environment:** desktop runs while the user was using the computer (Discord, Steam and Brave starting) gave unreliable
+  results. The passing runs above were made with the computer left alone.
+- **Not tested:** snapping across multiple monitors and at scaled DPI (unit tested only), snapping to other windows by hand, and the
+  cursor scheme being restored after a crash in the middle of a drag (the reload at start is in code only).
 ## Not tested
 
 | Requirement | Status |

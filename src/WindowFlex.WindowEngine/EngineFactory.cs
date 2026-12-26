@@ -30,6 +30,7 @@ internal sealed class WindowEngine : IWindowFlexEngine
     private readonly Thread _decisionThread, _motionThread;
     private AppSettings _settings;
     private Target? _candidate;
+    private GestureOverlay? _overlay;
     private volatile bool _stop;
     private int _started, _disposed, _state;
     public EngineState State => (EngineState)Volatile.Read(ref _state);
@@ -72,6 +73,8 @@ internal sealed class WindowEngine : IWindowFlexEngine
         SystemEvents.PowerModeChanged += PowerChanged;
         _decisionThread.Start();
         _motionThread.Start();
+        // Recovers the user's cursors if an earlier run ended in the middle of a gesture.
+        CursorFeedback.Reload();
         _hook.Start();
     }
 
@@ -199,10 +202,16 @@ internal sealed class WindowEngine : IWindowFlexEngine
         bool endAfterRestore = false;
         PointI endPoint = default;
         long restoreUntil = 0;
+        // Snapping works on visible frames; insets convert between them and GetWindowRect.
+        RectI insets = default, zoneWork = default;
+        RectI[] monitors = [], snapWindows = [];
+        SnapZone zone = SnapZone.None;
+        bool feedbackOn = false;
         try
         {
             while (!_stop)
             {
+                if (active is null) EndFeedback();
                 _motionWake.WaitOne(active is null ? Timeout.Infinite : Math.Max(1, 1000 / Math.Clamp(active.Settings.Motion.UpdateRateHz, 30, 240)));
                 while (_commands.TryDequeue(out var command))
                 {
@@ -220,6 +229,13 @@ internal sealed class WindowEngine : IWindowFlexEngine
                         restoring = target.Maximized;
                         restoreUntil = Environment.TickCount64 + 250;
                         endAfterRestore = false;
+                        insets = Native.FrameInsets(target.Window, target.Rect);
+                        monitors = Native.MonitorBounds();
+                        var snap = target.Settings.Snap;
+                        snapWindows = snap.EdgeSnapping && snap.SnapToWindows ? Native.SnapTargets(target.Window, ExcludedClasses) : [];
+                        zone = SnapZone.None;
+                        if (target.Settings.Feedback.ChangeCursor) CursorFeedback.Apply(target.Kind, handle);
+                        feedbackOn = true;
                         if (restoring) Native.ShowWindowAsync(target.Window, 9);
                         if (target.Settings.Motion.BringToFront) Native.SetForegroundWindow(target.Window);
                     }
@@ -229,7 +245,7 @@ internal sealed class WindowEngine : IWindowFlexEngine
                         else
                         {
                             if (command.Cancel) Restore(active, original);
-                            else Move(command.Point);
+                            else { Move(command.Point); ApplyZone(); }
                             active = null;
                             endAfterRestore = false;
                         }
@@ -259,9 +275,11 @@ internal sealed class WindowEngine : IWindowFlexEngine
                         start = new(x, y, x + restored.Value.Width, y + restored.Value.Height);
                         handle = GestureMath.HandleFromPoint(start, active.Point, active.Settings.Motion.CenterCellResizesSymmetrically, out symmetric);
                         restoring = false;
+                        insets = Native.FrameInsets(active.Window, restored.Value);
+                        if (active.Settings.Feedback.ChangeCursor && active.Kind == GestureKind.Resize) CursorFeedback.Apply(active.Kind, handle);
                         // Bring the restored window under the cursor now, not on the next mouse move.
                         Native.SetWindowPos(active.Window, 0, start.Left, start.Top, 0, 0, 0x0004 | 0x0010 | 0x0200 | 0x4000 | 0x0001);
-                        if (endAfterRestore) { Move(endPoint); active = null; endAfterRestore = false; }
+                        if (endAfterRestore) { Move(endPoint); ApplyZone(); active = null; endAfterRestore = false; }
                     }
                     else if (timedOut) { Restore(active, original); active = null; endAfterRestore = false; _hook.Cancel(); }
                     continue;
@@ -270,7 +288,27 @@ internal sealed class WindowEngine : IWindowFlexEngine
             }
         }
         catch (Exception ex) { _log.Error("Motion worker failed.", ex); _hook.Cancel(); SetState(EngineState.Faulted); }
-        finally { if (active is not null) Restore(active, original); }
+        finally { if (active is not null) Restore(active, original); EndFeedback(); }
+
+        RectI ToVisible(RectI r) => new(r.Left + insets.Left, r.Top + insets.Top, r.Right - insets.Right, r.Bottom - insets.Bottom);
+        RectI FromVisible(RectI r) => new(r.Left - insets.Left, r.Top - insets.Top, r.Right + insets.Right, r.Bottom + insets.Bottom);
+
+        void EndFeedback()
+        {
+            if (!feedbackOn) return;
+            feedbackOn = false;
+            zone = SnapZone.None;
+            CursorFeedback.Restore();
+            _overlay?.Hide();
+        }
+
+        void ApplyZone()
+        {
+            if (active is not { Kind: GestureKind.Move } || zone == SnapZone.None) return;
+            if (zone == SnapZone.Maximize) { Native.ShowWindowAsync(active.Window, 3); return; }
+            var r = FromVisible(SnapMath.ZoneRect(zone, zoneWork));
+            Native.SetWindowPos(active.Window, 0, r.Left, r.Top, r.Width, r.Height, 0x0004 | 0x0010 | 0x0200 | 0x4000);
+        }
 
         void Move(PointI point)
         {
@@ -292,6 +330,32 @@ internal sealed class WindowEngine : IWindowFlexEngine
             var next = active.Kind == GestureKind.Move
                 ? GestureMath.ApplyMove(start, dx, dy, areas, (int)Math.Ceiling(motion.MinVisibleDip * dpi))
                 : GestureMath.ApplyResize(start, handle, symmetric, dx, dy, minW, minH, motion.ClampResizeToWorkArea ? Native.Monitor(point).Work.Value : null);
+
+            var snap = active.Settings.Snap;
+            bool bypass = InputNative.GetAsyncKeyState(0x10) < 0; // Shift held: no snapping, no zones
+            var visible = ToVisible(next);
+            // A click without movement must never make the window jump to a nearby edge.
+            if (snap.EdgeSnapping && !bypass && (dx != 0 || dy != 0))
+            {
+                int distance = (int)Math.Round(snap.SnapDistanceDip * dpi);
+                visible = active.Kind == GestureKind.Move
+                    ? SnapMath.SnapMove(visible, distance, areas, snapWindows)
+                    : SnapMath.SnapResize(visible, handle, symmetric, distance, areas, snapWindows,
+                        minW - insets.Left - insets.Right, minH - insets.Top - insets.Bottom);
+                next = FromVisible(visible);
+            }
+            zone = SnapZone.None;
+            if (active.Kind == GestureKind.Move && snap.EdgeZones && !bypass)
+            {
+                var monitor = Native.Monitor(point);
+                zoneWork = monitor.Work.Value;
+                zone = SnapMath.ZoneAt(point, monitor.Monitor.Value, monitors, Math.Max(2, (int)Math.Round(3 * dpi)));
+            }
+            RectI? preview = zone == SnapZone.None ? null : SnapMath.ZoneRect(zone, zoneWork);
+            string? label = active.Kind == GestureKind.Resize && active.Settings.Feedback.ShowSizeLabel ? $"{visible.Width} × {visible.Height}" : null;
+            if (preview is not null || label is not null) (_overlay ??= new GestureOverlay()).Show(preview, label, point);
+            else _overlay?.Hide();
+
             if (lastRequested == next || (lastRequested is null && next == start)) return;
             uint flags = 0x0004 | 0x0010 | 0x0200 | 0x4000;
             if (active.Kind == GestureKind.Move) flags |= 1;
@@ -321,6 +385,8 @@ internal sealed class WindowEngine : IWindowFlexEngine
             if (Thread.CurrentThread != _decisionThread) _decisionThread.Join();
             if (Thread.CurrentThread != _motionThread) _motionThread.Join();
         }
+        CursorFeedback.Restore();
+        _overlay?.Dispose();
         SetState(EngineState.Stopped);
     }
 }

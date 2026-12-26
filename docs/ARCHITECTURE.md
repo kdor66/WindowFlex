@@ -107,6 +107,14 @@ Runs on a dedicated decision thread, with a hard budget of `NcHitTestTimeoutMs +
 
 ## Motion
 
+* Snapping (1.2.0) works on visible frames (`DWMWA_EXTENDED_FRAME_BOUNDS`), converted to window rects with per-gesture insets, so
+  windows meet edge to edge without the invisible resize borders. Targets are work-area edges and, optionally, the visible frames
+  of other top-level windows collected once at gesture start. Pure logic is in `SnapMath`. Shift held bypasses snapping and zones;
+  a click without movement never snaps. Edge zones count only where the cursor stops (an edge not shared with another monitor).
+* Feedback: the zone preview and size label are click-through, never-activated layered windows on their own thread
+  (`GestureOverlay`, one static window procedure routed per window). The move or resize arrow is shown by swapping the system
+  cursors with `SetSystemCursor` for the gesture and reloading the user scheme with `SPI_SETCURSORS` at the end and at engine start.
+
 * A single worker thread owns the gesture. It waits on an event; per tick it reads the latest point, runs pure math, then
   calls `SetWindowPos` with `SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_ASYNCWINDOWPOS`. ASYNC keeps a hung
   target from hanging us. Rate is capped by `UpdateRateHz`. When idle the thread blocks: **0% CPU**.

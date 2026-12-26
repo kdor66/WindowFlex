@@ -250,7 +250,6 @@ public sealed partial class DesktopTests
     private static readonly HashSet<MouseButtonKind> Pressed = new();
     private static readonly HashSet<ushort> PressedKeys = new();
     private static TestWindow? s_current;
-    private static string s_keysAtPress = "";
 
     /// <summary>Releases only what this test pressed, so nothing stray reaches the user's applications.</summary>
     private static unsafe void ReleaseAll()

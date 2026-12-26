@@ -126,6 +126,15 @@
     <sys:String x:Key="Motion_MaximizedLabel">Tam Ekran (Büyütülmüş) Pencere Davranışı</sys:String>
     <sys:String x:Key="Maximized_Ignore">Büyütülmüş pencereleri yoksay</sys:String>
     <sys:String x:Key="Maximized_RestoreAndContinue">Pencereyi imleç altında eski boyutuna döndür ve harekete devam et</sys:String>
+    <sys:String x:Key="Motion_SnapTitle">Yapıştırma</sys:String>
+    <sys:String x:Key="Motion_SnapDesc">Yapıştırmadan serbestçe taşımak için sürüklerken Shift tuşunu basılı tutun.</sys:String>
+    <sys:String x:Key="Motion_EdgeSnapping">Pencere kenarlarını ekran kenarlarına yapıştır</sys:String>
+    <sys:String x:Key="Motion_SnapToWindows">Diğer pencerelerin kenarlarına da yapıştır</sys:String>
+    <sys:String x:Key="Motion_SnapDistanceLabel">Yapışma mesafesi (DIP, 4–40)</sys:String>
+    <sys:String x:Key="Motion_EdgeZones">Ekran kenarında bırakınca yarım ekran, köşede çeyrek ekran, üst kenarda tam ekran yap</sys:String>
+    <sys:String x:Key="Motion_FeedbackTitle">Görsel Geri Bildirim</sys:String>
+    <sys:String x:Key="Motion_ChangeCursor">Sürüklerken taşıma veya boyutlandırma okunu göster</sys:String>
+    <sys:String x:Key="Motion_ShowSizeLabel">Boyutlandırırken pencere boyutunu imlecin yanında göster</sys:String>
     <sys:String x:Key="Motion_LimitsTitle">Boyut ve Görünürlük Sınırları (96 DPI'da)</sys:String>
     <sys:String x:Key="Motion_MinVisibleLabel">Asgari Görünür Çalışma Alanı Payı (DIP, 8–400)</sys:String>
     <sys:String x:Key="Motion_MinWidthLabel">Asgari Pencere Genişliği (DIP, 40–2000)</sys:String>
@@ -159,6 +168,8 @@
     <sys:String x:Key="About_SettingsPathLabel">Ayar Dosyası Yolu</sys:String>
     <sys:String x:Key="About_LogDirectoryLabel">Günlük Klasörü Yolu</sys:String>
     <sys:String x:Key="About_ReleaseNotesTitle">Sürüm Notları</sys:String>
+    <sys:String x:Key="About_Notes120Title">1.2.0</sys:String>
+    <sys:String x:Key="About_Notes120" xml:space="preserve">• Yapıştırma: taşırken ve boyutlandırırken pencere kenarları ekran kenarlarına ve diğer pencerelere yapışır. Serbestçe taşımak için Shift'e basılı tutun.&#10;• Ekranın sol veya sağ kenarında bırakınca yarım ekran, köşede çeyrek ekran, üst kenarda tam ekran olur. Pencerenin nereye oturacağı önceden gösterilir.&#10;• Sürüklerken imleç taşıma veya boyutlandırma okuna döner, boyutlandırırken pencere boyutu imlecin yanında görünür.</sys:String>
     <sys:String x:Key="About_Notes110Title">1.1.0</sys:String>
     <sys:String x:Key="About_Notes110" xml:space="preserve">• "Tüm uygulamalarda her yerde çalış" anahtarı: Devre Dışı olanlar hariç her uygulamada pencerenin her noktasından taşıma ve boyutlandırma.&#10;• Büyütülmüş pencereler artık geri yüklenip imleci takip ediyor; Esc pencereyi yeniden büyütür. Brave gibi büyütülmüş tarayıcılarda da çalışır.&#10;• 1.0.0'ın kaydettiği eski varsayılan büyütülmüş pencere ayarı bir kez yeni varsayılana çevrilir; diğer ayarlar korunur.&#10;• Düzeltildi: geri yüklenen pencere imlecin altına gelmiyordu.</sys:String>
     <sys:String x:Key="About_Notes100Title">1.0.0</sys:String>

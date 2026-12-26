@@ -124,6 +124,67 @@
                 </StackPanel>
             </Border>
 
+            <!-- Snapping Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Motion_SnapTitle}"
+                               Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock Text="{DynamicResource Motion_SnapDesc}"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               Margin="0,0,0,12" />
+                    <CheckBox Content="{DynamicResource Motion_EdgeSnapping}"
+                              IsChecked="{Binding EdgeSnapping, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Motion_EdgeSnapping}"
+                              Margin="0,0,0,12" />
+                    <CheckBox Content="{DynamicResource Motion_SnapToWindows}"
+                              IsChecked="{Binding SnapToWindows, Mode=TwoWay}"
+                              IsEnabled="{Binding EdgeSnapping}"
+                              AutomationProperties.Name="{DynamicResource Motion_SnapToWindows}"
+                              Margin="28,0,0,12" />
+                    <TextBlock Text="{DynamicResource Motion_SnapDistanceLabel}"
+                               Margin="0,0,0,4" />
+                    <Grid Margin="0,0,0,16" IsEnabled="{Binding EdgeSnapping}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="80" />
+                        </Grid.ColumnDefinitions>
+                        <Slider Grid.Column="0"
+                                Minimum="4"
+                                Maximum="40"
+                                SmallChange="1"
+                                LargeChange="4"
+                                Value="{Binding SnapDistanceDip, Mode=TwoWay}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{DynamicResource Motion_SnapDistanceLabel}"
+                                Margin="0,0,16,0" />
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding SnapDistanceDip, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{DynamicResource Motion_SnapDistanceLabel}"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 Padding="6,4" />
+                    </Grid>
+                    <CheckBox Content="{DynamicResource Motion_EdgeZones}"
+                              IsChecked="{Binding EdgeZones, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Motion_EdgeZones}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Visual Feedback Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Motion_FeedbackTitle}"
+                               Style="{StaticResource CardTitleTextStyle}" />
+                    <CheckBox Content="{DynamicResource Motion_ChangeCursor}"
+                              IsChecked="{Binding ChangeCursor, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Motion_ChangeCursor}"
+                              Margin="0,8,0,12" />
+                    <CheckBox Content="{DynamicResource Motion_ShowSizeLabel}"
+                              IsChecked="{Binding ShowSizeLabel, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Motion_ShowSizeLabel}" />
+                </StackPanel>
+            </Border>
+
             <!-- Size & Visibility Limits Card -->
             <Border Style="{StaticResource CardBorderStyle}">
                 <StackPanel>

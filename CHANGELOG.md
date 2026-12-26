@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+- Snapping: while moving or resizing, window edges snap to screen edges and to the edges of other windows. Hold Shift to move freely.
+- Edge zones: release a move at the left or right screen edge for half the screen, at a corner for a quarter, at the top edge to maximize.
+  A translucent preview shows where the window will go.
+- Visual feedback: the cursor shows the move or resize arrow during a gesture, and a label next to it shows the window size while resizing.
+- All of these can be switched off under Motion.
+
 ## 1.1.0
 
 - "Work anywhere in every application" switch: every application behaves as Anywhere, except profiles set to Disabled.

@@ -13,6 +13,8 @@ public sealed class AppSettings
     public MotionSettings Motion { get; set; } = new();
     public DetectionSettings Detection { get; set; } = new();
     public StartupSettings Startup { get; set; } = new();
+    public SnapSettings Snap { get; set; } = new();
+    public FeedbackSettings Feedback { get; set; } = new();
     public List<AppProfile> Profiles { get; set; } = DefaultProfiles.Create();
     public bool DiagnosticLogging { get; set; }
 
@@ -23,6 +25,8 @@ public sealed class AppSettings
         copy.Motion = (MotionSettings)Motion.ShallowCopy();
         copy.Detection = (DetectionSettings)Detection.ShallowCopy();
         copy.Startup = (StartupSettings)Startup.ShallowCopy();
+        copy.Snap = (SnapSettings)Snap.ShallowCopy();
+        copy.Feedback = (FeedbackSettings)Feedback.ShallowCopy();
         copy.Profiles = Profiles.Select(p => p.Clone()).ToList();
         return copy;
     }
@@ -73,6 +77,30 @@ public sealed class DetectionSettings
     public bool AnywhereInAllApps { get; set; }
     public int NcHitTestTimeoutMs { get; set; } = 25;
     public int UiaTimeoutMs { get; set; } = 60;
+    internal object ShallowCopy() => MemberwiseClone();
+}
+
+public sealed class SnapSettings
+{
+    /// <summary>Edges snap to work-area edges, and to other windows when SnapToWindows is on. Shift held during a drag bypasses it.</summary>
+    public bool EdgeSnapping { get; set; } = true;
+    public bool SnapToWindows { get; set; } = true;
+
+    /// <summary>At 96 DPI. Range 4-40.</summary>
+    public int SnapDistanceDip { get; set; } = 10;
+
+    /// <summary>Releasing a move at a screen edge gives half screen, at a corner a quarter, at the top edge maximized.</summary>
+    public bool EdgeZones { get; set; } = true;
+    internal object ShallowCopy() => MemberwiseClone();
+}
+
+public sealed class FeedbackSettings
+{
+    /// <summary>The cursor shows the move or resize arrow while a gesture runs.</summary>
+    public bool ChangeCursor { get; set; } = true;
+
+    /// <summary>A label next to the cursor shows the window size while resizing.</summary>
+    public bool ShowSizeLabel { get; set; } = true;
     internal object ShallowCopy() => MemberwiseClone();
 }
 

@@ -71,6 +71,8 @@ public sealed class SettingsStore : ISettingsStore
     {
         s.Hotkeys ??= new();
         s.Motion ??= new();
+        s.Snap ??= new();
+        s.Feedback ??= new();
         // Version 1 saved Ignore as its default, so it says nothing about what the user wanted.
         if (s.SchemaVersion < 2 && s.Motion.Maximized == MaximizedBehavior.Ignore)
             s.Motion.Maximized = MaximizedBehavior.RestoreAndContinue;
@@ -84,6 +86,7 @@ public sealed class SettingsStore : ISettingsStore
         s.Motion.MinVisibleDip = Math.Clamp(s.Motion.MinVisibleDip, 8, 400);
         s.Motion.MinWidthDip = Math.Clamp(s.Motion.MinWidthDip, 40, 2000);
         s.Motion.MinHeightDip = Math.Clamp(s.Motion.MinHeightDip, 30, 2000);
+        s.Snap.SnapDistanceDip = Math.Clamp(s.Snap.SnapDistanceDip, 4, 40);
         s.Detection.NcHitTestTimeoutMs = Math.Clamp(s.Detection.NcHitTestTimeoutMs, 5, 100);
         s.Detection.UiaTimeoutMs = Math.Clamp(s.Detection.UiaTimeoutMs, 10, 150);
         if (s.Hotkeys.Modifiers == ModifierKeys.None)

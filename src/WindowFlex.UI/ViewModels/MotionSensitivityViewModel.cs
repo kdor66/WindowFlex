@@ -75,6 +75,49 @@ public sealed class MotionSensitivityViewModel : ObservableObject, IDisposable
         }
     }
 
+    public bool EdgeSnapping
+    {
+        get => _settings.Snap.EdgeSnapping;
+        set { if (_settings.Snap.EdgeSnapping == value) return; _settings.Snap.EdgeSnapping = value; OnPropertyChanged(); _onSettingsChanged(); }
+    }
+
+    public bool SnapToWindows
+    {
+        get => _settings.Snap.SnapToWindows;
+        set { if (_settings.Snap.SnapToWindows == value) return; _settings.Snap.SnapToWindows = value; OnPropertyChanged(); _onSettingsChanged(); }
+    }
+
+    public int SnapDistanceDip
+    {
+        get => _settings.Snap.SnapDistanceDip;
+        set
+        {
+            var clamped = Math.Clamp(value, 4, 40);
+            if (_settings.Snap.SnapDistanceDip == clamped) return;
+            _settings.Snap.SnapDistanceDip = clamped;
+            OnPropertyChanged();
+            _onSettingsChanged();
+        }
+    }
+
+    public bool EdgeZones
+    {
+        get => _settings.Snap.EdgeZones;
+        set { if (_settings.Snap.EdgeZones == value) return; _settings.Snap.EdgeZones = value; OnPropertyChanged(); _onSettingsChanged(); }
+    }
+
+    public bool ChangeCursor
+    {
+        get => _settings.Feedback.ChangeCursor;
+        set { if (_settings.Feedback.ChangeCursor == value) return; _settings.Feedback.ChangeCursor = value; OnPropertyChanged(); _onSettingsChanged(); }
+    }
+
+    public bool ShowSizeLabel
+    {
+        get => _settings.Feedback.ShowSizeLabel;
+        set { if (_settings.Feedback.ShowSizeLabel == value) return; _settings.Feedback.ShowSizeLabel = value; OnPropertyChanged(); _onSettingsChanged(); }
+    }
+
     public bool ClampResizeToWorkArea
     {
         get => _settings.Motion.ClampResizeToWorkArea;

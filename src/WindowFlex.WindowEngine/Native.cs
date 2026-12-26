@@ -71,6 +71,56 @@ internal static partial class Native
         return info;
     }
 
+    [LibraryImport("dwmapi.dll", EntryPoint = "DwmGetWindowAttribute")] internal static partial int DwmGetWindowRect(nint window, uint attribute, out Rect value, uint size);
+    [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] internal static partial bool EnumWindows(MonitorlessProc callback, nint data);
+    internal delegate bool MonitorlessProc(nint window, nint data);
+
+    /// <summary>The visible frame (DWMWA_EXTENDED_FRAME_BOUNDS), without the invisible resize borders.</summary>
+    internal static RectI? FrameBounds(nint window) =>
+        DwmGetWindowRect(window, 9, out var r, (uint)Marshal.SizeOf<Rect>()) == 0 && r.Right > r.Left ? r.Value : null;
+
+    /// <summary>How far each side of the window rect lies outside the visible frame.</summary>
+    internal static RectI FrameInsets(nint window, RectI windowRect) =>
+        FrameBounds(window) is { } f
+            ? new(f.Left - windowRect.Left, f.Top - windowRect.Top, windowRect.Right - f.Right, windowRect.Bottom - f.Bottom)
+            : default;
+
+    /// <summary>Visible frames of the other windows a moved window can snap to.</summary>
+    internal static RectI[] SnapTargets(nint exclude, HashSet<string> excludedClasses)
+    {
+        var frames = new List<RectI>();
+        uint self = (uint)Environment.ProcessId;
+        MonitorlessProc callback = (window, _) =>
+        {
+            if (frames.Count >= 64) return false;
+            if (window == exclude || !IsWindowVisible(window) || IsIconic(window)) return true;
+            if (DwmGetWindowAttribute(window, 14, out uint cloaked, 4) == 0 && cloaked != 0) return true;
+            long ex = GetWindowLongPtr(window, -20).ToInt64();
+            if ((ex & 0x80) != 0 && (ex & 0x40000) == 0) return true; // tool window that is not an app window
+            GetWindowThreadProcessId(window, out uint pid);
+            if (pid == self || excludedClasses.Contains(ClassName(window))) return true;
+            if (FrameBounds(window) is { } f && f.Width >= 80 && f.Height >= 60) frames.Add(f);
+            return true;
+        };
+        EnumWindows(callback, 0);
+        GC.KeepAlive(callback);
+        return frames.ToArray();
+    }
+
+    internal static RectI[] MonitorBounds()
+    {
+        var bounds = new List<RectI>();
+        MonitorProc callback = (nint monitor, nint dc, nint rect, nint data) =>
+        {
+            MonitorInfo info = new() { Size = (uint)Marshal.SizeOf<MonitorInfo>() };
+            if (GetMonitorInfo(monitor, ref info)) bounds.Add(info.Monitor.Value);
+            return true;
+        };
+        EnumDisplayMonitors(0, 0, callback, 0);
+        GC.KeepAlive(callback);
+        return bounds.ToArray();
+    }
+
     internal static RectI[] WorkAreas()
     {
         var areas = new List<RectI>();

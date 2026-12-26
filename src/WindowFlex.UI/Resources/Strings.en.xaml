@@ -126,6 +126,15 @@
     <sys:String x:Key="Motion_MaximizedLabel">Maximized Window Behavior</sys:String>
     <sys:String x:Key="Maximized_Ignore">Ignore maximized windows</sys:String>
     <sys:String x:Key="Maximized_RestoreAndContinue">Restore window under cursor and continue gesture</sys:String>
+    <sys:String x:Key="Motion_SnapTitle">Snapping</sys:String>
+    <sys:String x:Key="Motion_SnapDesc">Hold Shift while dragging to move freely without snapping.</sys:String>
+    <sys:String x:Key="Motion_EdgeSnapping">Snap window edges to screen edges</sys:String>
+    <sys:String x:Key="Motion_SnapToWindows">Also snap to the edges of other windows</sys:String>
+    <sys:String x:Key="Motion_SnapDistanceLabel">Snap distance (DIP, 4–40)</sys:String>
+    <sys:String x:Key="Motion_EdgeZones">Release at a screen edge for half screen, at a corner for a quarter, at the top to maximize</sys:String>
+    <sys:String x:Key="Motion_FeedbackTitle">Visual Feedback</sys:String>
+    <sys:String x:Key="Motion_ChangeCursor">Show the move or resize arrow while dragging</sys:String>
+    <sys:String x:Key="Motion_ShowSizeLabel">Show the window size next to the cursor while resizing</sys:String>
     <sys:String x:Key="Motion_LimitsTitle">Size &amp; Visibility Limits (at 96 DPI)</sys:String>
     <sys:String x:Key="Motion_MinVisibleLabel">Minimum Visible Work Area Margin (DIP, 8–400)</sys:String>
     <sys:String x:Key="Motion_MinWidthLabel">Minimum Window Width (DIP, 40–2000)</sys:String>
@@ -159,6 +168,8 @@
     <sys:String x:Key="About_SettingsPathLabel">Settings File Path</sys:String>
     <sys:String x:Key="About_LogDirectoryLabel">Logs Folder Path</sys:String>
     <sys:String x:Key="About_ReleaseNotesTitle">Release Notes</sys:String>
+    <sys:String x:Key="About_Notes120Title">1.2.0</sys:String>
+    <sys:String x:Key="About_Notes120" xml:space="preserve">• Snapping: window edges snap to screen edges and to other windows while moving or resizing. Hold Shift to move freely.&#10;• Release at the left or right screen edge for half the screen, at a corner for a quarter, at the top to maximize. A preview shows where the window will go.&#10;• The cursor shows the move or resize arrow, and the window size is shown next to it while resizing.</sys:String>
     <sys:String x:Key="About_Notes110Title">1.1.0</sys:String>
     <sys:String x:Key="About_Notes110" xml:space="preserve">• "Work anywhere in every application" switch: move and resize from any point inside any window, except applications set to Disabled.&#10;• Maximized windows now restore and follow the cursor; Esc maximizes them again. This also makes maximized browsers such as Brave work.&#10;• The old default for maximized windows saved by 1.0.0 is moved to the new default once; other settings are kept.&#10;• Fixed: a restored window did not land under the cursor.</sys:String>
     <sys:String x:Key="About_Notes100Title">1.0.0</sys:String>
