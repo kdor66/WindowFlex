@@ -147,6 +147,8 @@ Runs on a dedicated decision thread, with a hard budget of `NcHitTestTimeoutMs +
 * Portable: an empty file `WindowFlex.portable` next to the EXE puts settings in `<exe>\settings.json` and logs in `<exe>\logs`.
 * Portable + read-only folder: fall back to the installed paths and log it.
 * Uninstall and upgrade never delete user settings.
+* Undo and pause shortcuts use `RegisterHotKey` on a message-only window, not a keyboard hook. Undo entries (window, process id,
+  rectangle, `WINDOWPLACEMENT`) belong to the motion thread, which records them when a gesture ends.
 * Auto-start: `HKCU\...\Run` value `WindowFlex` = `"<exe>" --tray`.
 
 ## Process model and security

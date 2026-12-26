@@ -123,8 +123,19 @@ public sealed class DashboardViewModel : ObservableObject, IDisposable
     public bool DoubleClickOn => _settings.Hotkeys.DoubleClickMaximize;
     public string DoubleClickHotkeyText => string.Format(LocalizationService.GetString("Dashboard_DoubleClickFormat"), MoveHotkeyText);
 
+    public bool UndoOn => _settings.Hotkeys.UndoShortcut != WindowFlex.Core.ModifierKeys.None;
+    public bool PauseOn => _settings.Hotkeys.PauseShortcut != WindowFlex.Core.ModifierKeys.None;
+    public string UndoText => string.Format(LocalizationService.GetString("Dashboard_UndoFormat"),
+        LocalizationService.FormatShortcut(_settings.Hotkeys.UndoShortcut, HotkeySettings.UndoKey));
+    public string PauseText => string.Format(LocalizationService.GetString("Dashboard_PauseFormat"),
+        LocalizationService.FormatShortcut(_settings.Hotkeys.PauseShortcut, HotkeySettings.PauseKey));
+
     public void RefreshFromSettings()
     {
+        OnPropertyChanged(nameof(UndoOn));
+        OnPropertyChanged(nameof(PauseOn));
+        OnPropertyChanged(nameof(UndoText));
+        OnPropertyChanged(nameof(PauseText));
         OnPropertyChanged(nameof(IsEnabled));
         OnPropertyChanged(nameof(MoveHotkeyText));
         OnPropertyChanged(nameof(DoubleClickHotkeyText));
@@ -195,6 +206,8 @@ public sealed class DashboardViewModel : ObservableObject, IDisposable
             return;
 
         OnPropertyChanged(nameof(StateText));
+        OnPropertyChanged(nameof(UndoText));
+        OnPropertyChanged(nameof(PauseText));
         OnPropertyChanged(nameof(MoveHotkeyText));
         OnPropertyChanged(nameof(DoubleClickHotkeyText));
         OnPropertyChanged(nameof(ResizeHotkeyText));

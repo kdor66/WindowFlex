@@ -11,7 +11,7 @@
   RFC 3161 timestamp server for signing.
 #>
 param(
-    [string]$Version = '1.3.0',
+    [string]$Version = '1.4.0',
     [switch]$SkipTests,
     [string]$CertThumbprint,
     [string]$TimestampUrl

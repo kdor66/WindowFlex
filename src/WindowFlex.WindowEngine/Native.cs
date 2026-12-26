@@ -13,6 +13,9 @@ internal static partial class Native
         public readonly RectI Value => new(Left, Top, Right, Bottom);
     }
     [StructLayout(LayoutKind.Sequential)] internal struct MonitorInfo { public uint Size; public Rect Monitor, Work; public uint Flags; }
+    [StructLayout(LayoutKind.Sequential)] internal struct Placement { public uint Length, Flags, ShowCommand; public Point Min, Max; public Rect Normal; }
+    [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] internal static partial bool GetWindowPlacement(nint window, ref Placement placement);
+    [LibraryImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] internal static partial bool SetWindowPlacement(nint window, in Placement placement);
     internal delegate bool MonitorProc(nint monitor, nint dc, nint rect, nint data);
     [LibraryImport("user32.dll")] internal static partial nint WindowFromPoint(Point point);
     [LibraryImport("user32.dll")] internal static partial nint GetAncestor(nint window, uint flags);

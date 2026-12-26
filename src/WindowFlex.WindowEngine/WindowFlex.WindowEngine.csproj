@@ -8,4 +8,7 @@
     <ProjectReference Include="..\WindowFlex.Core\WindowFlex.Core.csproj" />
     <ProjectReference Include="..\WindowFlex.InputManager\WindowFlex.InputManager.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="WindowFlex.Tests" />
+  </ItemGroup>
 </Project>

@@ -12,7 +12,7 @@ public static class EngineFactory
 }
 
 internal sealed record Target(nint Window, RectI Rect, PointI Point, GestureKind Kind, bool Maximized, AppSettings Settings);
-internal readonly record struct MotionCommand(Target? Target, bool End, bool Cancel, PointI Point);
+internal readonly record struct MotionCommand(Target? Target, bool End, bool Cancel, PointI Point, bool Undo = false);
 
 internal sealed class WindowEngine : IWindowFlexEngine
 {
@@ -87,6 +87,12 @@ internal sealed class WindowEngine : IWindowFlexEngine
     {
         if (e.Mode == PowerModes.Resume) _hook.Reinstall();
         else if (e.Mode == PowerModes.Suspend) _hook.Cancel();
+    }
+
+    public void UndoLastGesture()
+    {
+        _commands.Enqueue(new(null, false, false, default, Undo: true));
+        _motionWake.Set();
     }
 
     public void ApplySettings(AppSettings settings)
@@ -210,6 +216,8 @@ internal sealed class WindowEngine : IWindowFlexEngine
         // A maximized window is restored only once the press turns into a drag, so a plain click leaves it alone.
         bool pendingRestore = false, moved = false, consumed = false;
         var clicks = new DoubleClickTracker();
+        var history = new UndoHistory<WindowUndo>(20);
+        WindowUndo? before = null;
         try
         {
             while (!_stop)
@@ -218,9 +226,15 @@ internal sealed class WindowEngine : IWindowFlexEngine
                 _motionWake.WaitOne(active is null ? Timeout.Infinite : Math.Max(1, 1000 / Math.Clamp(active.Settings.Motion.UpdateRateHz, 30, 240)));
                 while (_commands.TryDequeue(out var command))
                 {
+                    if (command.Undo)
+                    {
+                        if (active is null && history.TryPop(entry => entry.IsUsable(), out var last)) last.Apply();
+                        continue;
+                    }
                     if (command.Target is { } target)
                     {
                         active = target;
+                        before = WindowUndo.Capture(target.Window, target.Rect);
                         original = start = target.Rect;
                         dpi = Math.Max(96, Native.GetDpiForWindow(target.Window)) / 96.0;
                         areas = Native.WorkAreas();
@@ -235,7 +249,7 @@ internal sealed class WindowEngine : IWindowFlexEngine
                         consumed = target.Kind == GestureKind.Move && target.Settings.Hotkeys.DoubleClickMaximize
                             && clicks.Press(target.Window, target.Point, Environment.TickCount64, (int)Native.GetDoubleClickTime(),
                                 Native.GetSystemMetrics(36), Native.GetSystemMetrics(37));
-                        if (consumed) ToggleMaximize(target.Window);
+                        if (consumed && ToggleMaximize(target.Window)) history.Push(before);
                         restoreUntil = Environment.TickCount64 + 250;
                         endAfterRestore = false;
                         insets = Native.FrameInsets(target.Window, target.Rect);
@@ -254,7 +268,7 @@ internal sealed class WindowEngine : IWindowFlexEngine
                         {
                             bool untouched = pendingRestore || consumed;
                             if (command.Cancel) { if (!untouched) Restore(active, original); }
-                            else if (!untouched) { Move(command.Point); ApplyZone(); }
+                            else if (!untouched) Finish(command.Point);
                             active = null;
                             endAfterRestore = false;
                         }
@@ -304,7 +318,7 @@ internal sealed class WindowEngine : IWindowFlexEngine
                         if (active.Settings.Feedback.ChangeCursor && active.Kind == GestureKind.Resize) CursorFeedback.Apply(active.Kind, handle);
                         // Bring the restored window under the cursor now, not on the next mouse move.
                         Native.SetWindowPos(active.Window, 0, start.Left, start.Top, 0, 0, 0x0004 | 0x0010 | 0x0200 | 0x4000 | 0x0001);
-                        if (endAfterRestore) { Move(endPoint); ApplyZone(); active = null; endAfterRestore = false; }
+                        if (endAfterRestore) { Finish(endPoint); active = null; endAfterRestore = false; }
                     }
                     else if (timedOut) { Restore(active, original); active = null; endAfterRestore = false; _hook.Cancel(); }
                     continue;
@@ -327,12 +341,20 @@ internal sealed class WindowEngine : IWindowFlexEngine
             _overlay?.Hide();
         }
 
-        void ApplyZone()
+        void Finish(PointI point)
         {
-            if (active is not { Kind: GestureKind.Move } || zone == SnapZone.None || !moved) return;
-            if (zone == SnapZone.Maximize) { Native.ShowWindowAsync(active.Window, 3); return; }
+            Move(point);
+            // A click that changed nothing must not use up an undo step.
+            bool changed = ApplyZone() || active!.Maximized || (lastRequested is { } last && last != original);
+            if (changed && before is not null) history.Push(before);
+        }
+
+        bool ApplyZone()
+        {
+            if (active is not { Kind: GestureKind.Move } || zone == SnapZone.None || !moved) return false;
+            if (zone == SnapZone.Maximize) return Native.ShowWindowAsync(active.Window, 3);
             var r = FromVisible(SnapMath.ZoneRect(zone, zoneWork));
-            Native.SetWindowPos(active.Window, 0, r.Left, r.Top, r.Width, r.Height, 0x0004 | 0x0010 | 0x0200 | 0x4000);
+            return Native.SetWindowPos(active.Window, 0, r.Left, r.Top, r.Width, r.Height, 0x0004 | 0x0010 | 0x0200 | 0x4000);
         }
 
         void Move(PointI point)
@@ -390,11 +412,11 @@ internal sealed class WindowEngine : IWindowFlexEngine
         }
     }
 
-    /// <summary>Maximizes, or restores a maximized window, like a double click on its title bar.</summary>
-    private static void ToggleMaximize(nint window)
+    /// <summary>Maximizes, or restores a maximized window, like a double click on its title bar. False when the window cannot.</summary>
+    private static bool ToggleMaximize(nint window)
     {
-        if (Native.IsZoomed(window)) Native.ShowWindowAsync(window, 9);
-        else if ((Native.GetWindowLongPtr(window, -16).ToInt64() & 0x10000) != 0) Native.ShowWindowAsync(window, 3); // WS_MAXIMIZEBOX
+        if (Native.IsZoomed(window)) return Native.ShowWindowAsync(window, 9);
+        return (Native.GetWindowLongPtr(window, -16).ToInt64() & 0x10000) != 0 && Native.ShowWindowAsync(window, 3); // WS_MAXIMIZEBOX
     }
 
     private static void Restore(Target target, RectI original)

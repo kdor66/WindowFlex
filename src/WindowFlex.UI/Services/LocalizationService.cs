@@ -112,6 +112,8 @@ public static class LocalizationService
         return string.IsNullOrEmpty(modText) ? btnText : $"{modText} + {btnText}";
     }
 
+    public static string FormatShortcut(WindowFlex.Core.ModifierKeys modifiers, char key) => $"{FormatModifiers(modifiers)} + {key}";
+
     public static string FormatDetectionMode(DetectionMode mode) => mode switch
     {
         DetectionMode.Disabled => GetString("DetectionMode_Disabled"),

@@ -23,6 +23,8 @@
     <sys:String x:Key="Tray_Enabled">Enable WindowFlex</sys:String>
     <sys:String x:Key="Tray_Exit">Exit</sys:String>
     <sys:String x:Key="Tray_TooltipFormat">WindowFlex — {0}</sys:String>
+    <sys:String x:Key="Tray_PausedNotice">Paused. Mouse gestures now go to the applications.</sys:String>
+    <sys:String x:Key="Tray_ResumedNotice">Running again.</sys:String>
 
     <!-- Engine States -->
     <sys:String x:Key="State_Running">Running</sys:String>
@@ -51,6 +53,10 @@
     <sys:String x:Key="Dashboard_MaximizeValue">While moving, push the cursor to the top screen edge and release</sys:String>
     <sys:String x:Key="Dashboard_DoubleClickLabel">Maximize / Restore</sys:String>
     <sys:String x:Key="Dashboard_DoubleClickFormat">Double-click {0} · again to restore</sys:String>
+    <sys:String x:Key="Dashboard_UndoLabel">Undo Last Change</sys:String>
+    <sys:String x:Key="Dashboard_UndoFormat">{0} · press again to go further back</sys:String>
+    <sys:String x:Key="Dashboard_PauseLabel">Pause / Resume</sys:String>
+    <sys:String x:Key="Dashboard_PauseFormat">{0} · works in every application</sys:String>
     <sys:String x:Key="Dashboard_SnapSettingsHint">Snapping and preview settings are on the Motion Sensitivity screen.</sys:String>
     <sys:String x:Key="Dashboard_DecisionsTitle">Recent Gesture Decisions (Last 20)</sys:String>
     <sys:String x:Key="Dashboard_DecisionsDesc">Use this list to verify why a window gesture was accepted or refused.</sys:String>
@@ -80,6 +86,12 @@
     <sys:String x:Key="Hotkeys_MoveButtonLabel">Move Window Button</sys:String>
     <sys:String x:Key="Hotkeys_ResizeButtonLabel">Resize Window Button</sys:String>
     <sys:String x:Key="Hotkeys_DoubleClickMaximize">Double-click the move button to maximize the window, and again to restore it</sys:String>
+    <sys:String x:Key="Hotkeys_ShortcutsTitle">Keyboard Shortcuts</sys:String>
+    <sys:String x:Key="Hotkeys_ShortcutsDesc">These work in every application. Undo puts the last window you moved, resized or maximized with WindowFlex back. While paused, only the pause shortcut stays active.</sys:String>
+    <sys:String x:Key="Hotkeys_UndoLabel">Undo Last Change</sys:String>
+    <sys:String x:Key="Hotkeys_PauseLabel">Pause / Resume</sys:String>
+    <sys:String x:Key="Hotkeys_ShortcutOff">Off</sys:String>
+    <sys:String x:Key="Hotkeys_ShortcutUnavailable">Another program already uses this shortcut. Choose a different one.</sys:String>
     <sys:String x:Key="MouseButton_Left">Left Mouse Button</sys:String>
     <sys:String x:Key="MouseButton_Right">Right Mouse Button</sys:String>
     <sys:String x:Key="MouseButton_Middle">Middle Mouse Button</sys:String>
@@ -180,6 +192,8 @@
     <sys:String x:Key="About_SettingsPathLabel">Settings File Path</sys:String>
     <sys:String x:Key="About_LogDirectoryLabel">Logs Folder Path</sys:String>
     <sys:String x:Key="About_ReleaseNotesTitle">Release Notes</sys:String>
+    <sys:String x:Key="About_Notes140Title">1.4.0</sys:String>
+    <sys:String x:Key="About_Notes140" xml:space="preserve">• Undo: Alt + Win + Z puts the last moved, resized or maximized window back. Press again to go further back, up to 20 steps.&#10;• Pause: Alt + Win + P pauses and resumes WindowFlex from any application.&#10;• Both shortcuts can be changed or switched off under Hotkeys.</sys:String>
     <sys:String x:Key="About_Notes130Title">1.3.0</sys:String>
     <sys:String x:Key="About_Notes130" xml:space="preserve">• Double-click the move gesture (Alt + right mouse button by default) to maximize the window, and again to restore it. It can be switched off under Hotkeys.&#10;• A plain click on a maximized window no longer restores it; the window is restored only when you actually drag it.</sys:String>
     <sys:String x:Key="About_Notes121Title">1.2.1</sys:String>

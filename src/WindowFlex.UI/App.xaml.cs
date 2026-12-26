@@ -30,6 +30,7 @@ public partial class App : System.Windows.Application
     private MainWindow? _mainWindow;
     private MainViewModel? _mainViewModel;
     private bool _isExiting;
+    private GlobalShortcuts? _shortcuts;
 
     private System.Windows.Forms.NotifyIcon? _notifyIcon;
     private System.Windows.Forms.ContextMenuStrip? _trayMenu;
@@ -94,6 +95,8 @@ public partial class App : System.Windows.Application
         _engine.IsEnabled = _settings.Enabled;
 
         InitializeTrayIcon();
+        _shortcuts = new GlobalShortcuts(() => _engine?.UndoLastGesture(), TogglePauseFromShortcut);
+        ApplyShortcuts();
         StartSingleInstanceListener();
 
         var isTrayLaunch = e.Args.Any(arg => string.Equals(arg, "--tray", StringComparison.OrdinalIgnoreCase));
@@ -242,6 +245,35 @@ public partial class App : System.Windows.Application
         OnSettingsChangedFromUi();
     }
 
+    private void TogglePauseFromShortcut()
+    {
+        if (_settings is null)
+            return;
+
+        ToggleEnabledFromTray();
+        // The tray icon is often hidden in the overflow area, so the new state is also announced.
+        _notifyIcon?.ShowBalloonTip(
+            2000,
+            LocalizationService.GetString("App_Title"),
+            LocalizationService.GetString(_settings.Enabled ? "Tray_ResumedNotice" : "Tray_PausedNotice"),
+            System.Windows.Forms.ToolTipIcon.Info);
+    }
+
+    private void ApplyShortcuts()
+    {
+        if (_shortcuts is null || _settings is null)
+            return;
+
+        _shortcuts.Apply(_settings.Hotkeys, _settings.Enabled);
+        ShowShortcutStatus();
+    }
+
+    private void ShowShortcutStatus()
+    {
+        if (_shortcuts is not null)
+            _mainViewModel?.Hotkeys.SetShortcutStatus(_shortcuts.UndoUnavailable, _shortcuts.PauseUnavailable);
+    }
+
     public void ShowMainWindow()
     {
         if (_isExiting || _settings is null || _store is null || _autoStart is null || _engine is null || _log is null)
@@ -258,6 +290,7 @@ public partial class App : System.Windows.Application
                 OnSettingsChangedFromUi,
                 _recentDecisions,
                 () => _recentDecisions.Clear());
+            ShowShortcutStatus();
 
             _mainWindow = new MainWindow
             {
@@ -331,6 +364,7 @@ public partial class App : System.Windows.Application
         _log.InfoEnabled = _settings.DiagnosticLogging;
         _engine.IsEnabled = _settings.Enabled;
         _engine.ApplySettings(_settings.Clone());
+        ApplyShortcuts();
         UpdateTrayState();
 
         if (_saveTimer is not null)
@@ -427,6 +461,8 @@ public partial class App : System.Windows.Application
             _notifyIcon = null;
         }
         _trayMenu?.Dispose();
+        _shortcuts?.Dispose();
+        _shortcuts = null;
         _iconEnabled?.Dispose();
         _iconDisabled?.Dispose();
 

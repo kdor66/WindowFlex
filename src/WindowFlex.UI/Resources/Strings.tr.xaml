@@ -23,6 +23,8 @@
     <sys:String x:Key="Tray_Enabled">WindowFlex'i Etkinleştir</sys:String>
     <sys:String x:Key="Tray_Exit">Çıkış</sys:String>
     <sys:String x:Key="Tray_TooltipFormat">WindowFlex — {0}</sys:String>
+    <sys:String x:Key="Tray_PausedNotice">Duraklatıldı. Fare hareketleri artık uygulamalara gidiyor.</sys:String>
+    <sys:String x:Key="Tray_ResumedNotice">Yeniden çalışıyor.</sys:String>
 
     <!-- Engine States -->
     <sys:String x:Key="State_Running">Çalışıyor</sys:String>
@@ -51,6 +53,10 @@
     <sys:String x:Key="Dashboard_MaximizeValue">Taşırken imleci ekranın üst kenarına dayayıp bırakın</sys:String>
     <sys:String x:Key="Dashboard_DoubleClickLabel">Tam Ekran / Eski Boyut</sys:String>
     <sys:String x:Key="Dashboard_DoubleClickFormat">{0} ile çift tıklayın · tekrar çift tıklayınca eski boyuta döner</sys:String>
+    <sys:String x:Key="Dashboard_UndoLabel">Son Değişikliği Geri Al</sys:String>
+    <sys:String x:Key="Dashboard_UndoFormat">{0} · tekrar basınca bir önceki değişikliğe döner</sys:String>
+    <sys:String x:Key="Dashboard_PauseLabel">Duraklat / Devam Et</sys:String>
+    <sys:String x:Key="Dashboard_PauseFormat">{0} · her uygulamada çalışır</sys:String>
     <sys:String x:Key="Dashboard_SnapSettingsHint">Yapıştırma ve önizleme ayarları: Hareket Hassasiyeti ekranı.</sys:String>
     <sys:String x:Key="Dashboard_DecisionsTitle">Son Hareket Kararları (Son 20)</sys:String>
     <sys:String x:Key="Dashboard_DecisionsDesc">Bir pencere hareketinin neden kabul veya reddedildiğini doğrulamak için bu listeyi kullanın.</sys:String>
@@ -80,6 +86,12 @@
     <sys:String x:Key="Hotkeys_MoveButtonLabel">Pencere Taşıma Düğmesi</sys:String>
     <sys:String x:Key="Hotkeys_ResizeButtonLabel">Pencere Boyutlandırma Düğmesi</sys:String>
     <sys:String x:Key="Hotkeys_DoubleClickMaximize">Taşıma düğmesine çift tıklayınca pencereyi tam ekran yap, tekrar çift tıklayınca eski boyutuna döndür</sys:String>
+    <sys:String x:Key="Hotkeys_ShortcutsTitle">Klavye Kısayolları</sys:String>
+    <sys:String x:Key="Hotkeys_ShortcutsDesc">Her uygulamada çalışır. Geri alma, WindowFlex ile en son taşıdığınız, boyutlandırdığınız veya tam ekran yaptığınız pencereyi eski yerine döndürür. Duraklatılmışken yalnızca duraklatma kısayolu etkin kalır.</sys:String>
+    <sys:String x:Key="Hotkeys_UndoLabel">Son Değişikliği Geri Al</sys:String>
+    <sys:String x:Key="Hotkeys_PauseLabel">Duraklat / Devam Et</sys:String>
+    <sys:String x:Key="Hotkeys_ShortcutOff">Kapalı</sys:String>
+    <sys:String x:Key="Hotkeys_ShortcutUnavailable">Bu kısayolu başka bir program kullanıyor. Farklı bir kısayol seçin.</sys:String>
     <sys:String x:Key="MouseButton_Left">Sol Fare Düğmesi</sys:String>
     <sys:String x:Key="MouseButton_Right">Sağ Fare Düğmesi</sys:String>
     <sys:String x:Key="MouseButton_Middle">Orta Fare Düğmesi</sys:String>
@@ -180,6 +192,8 @@
     <sys:String x:Key="About_SettingsPathLabel">Ayar Dosyası Yolu</sys:String>
     <sys:String x:Key="About_LogDirectoryLabel">Günlük Klasörü Yolu</sys:String>
     <sys:String x:Key="About_ReleaseNotesTitle">Sürüm Notları</sys:String>
+    <sys:String x:Key="About_Notes140Title">1.4.0</sys:String>
+    <sys:String x:Key="About_Notes140" xml:space="preserve">• Geri alma: Alt + Win + Z, son taşınan, boyutlandırılan veya tam ekran yapılan pencereyi eski yerine döndürür. Tekrar basınca bir önceki değişikliğe döner (en fazla 20 adım).&#10;• Duraklatma: Alt + Win + P, WindowFlex'i her uygulamadan duraklatır ve devam ettirir.&#10;• İki kısayol da Kısayollar ekranından değiştirilebilir veya kapatılabilir.</sys:String>
     <sys:String x:Key="About_Notes130Title">1.3.0</sys:String>
     <sys:String x:Key="About_Notes130" xml:space="preserve">• Taşıma kısayoluna (varsayılan Alt + sağ tuş) çift tıklayınca pencere tam ekran olur, tekrar çift tıklayınca eski boyutuna döner. Kısayollar ekranından kapatılabilir.&#10;• Büyütülmüş pencereye tek tık artık pencereyi küçültmez; pencere yalnızca gerçekten sürüklenince geri yüklenir.</sys:String>
     <sys:String x:Key="About_Notes121Title">1.2.1</sys:String>

@@ -41,6 +41,23 @@ public sealed class HotkeySettings
 
     /// <summary>Double-clicking the move gesture maximizes the window, or restores it when it is maximized.</summary>
     public bool DoubleClickMaximize { get; set; } = true;
+
+    public const char UndoKey = 'Z', PauseKey = 'P';
+
+    /// <summary>Modifier sets offered for the global shortcuts. None switches a shortcut off.</summary>
+    public static readonly IReadOnlyList<ModifierKeys> ShortcutModifiers =
+    [
+        ModifierKeys.Win | ModifierKeys.Alt,
+        ModifierKeys.Ctrl | ModifierKeys.Alt | ModifierKeys.Shift,
+        ModifierKeys.Ctrl | ModifierKeys.Alt,
+        ModifierKeys.None,
+    ];
+
+    /// <summary>With UndoKey: puts the last moved or resized window back.</summary>
+    public ModifierKeys UndoShortcut { get; set; } = ModifierKeys.Win | ModifierKeys.Alt;
+
+    /// <summary>With PauseKey: pauses and resumes WindowFlex.</summary>
+    public ModifierKeys PauseShortcut { get; set; } = ModifierKeys.Win | ModifierKeys.Alt;
     internal object ShallowCopy() => MemberwiseClone();
 }
 

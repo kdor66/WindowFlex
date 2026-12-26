@@ -60,6 +60,9 @@ public interface IWindowFlexEngine : IDisposable
     /// <summary>True: gestures are processed. False: hook passes everything through untouched.</summary>
     bool IsEnabled { get; set; }
 
+    /// <summary>Puts the last moved, resized or maximized window back; repeated calls go further back. Ignored during a gesture. Any thread.</summary>
+    void UndoLastGesture();
+
     /// <summary>Atomically replaces the active settings. Any thread.</summary>
     void ApplySettings(AppSettings settings);
 

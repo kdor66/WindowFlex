@@ -99,6 +99,68 @@
                               Margin="0,16,0,0" />
                 </StackPanel>
             </Border>
+
+            <!-- Keyboard Shortcuts Card -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Hotkeys_ShortcutsTitle}"
+                               Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock Text="{DynamicResource Hotkeys_ShortcutsDesc}"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               Margin="0,0,0,16" />
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="240" />
+                            <ColumnDefinition Width="280" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                   Text="{DynamicResource Hotkeys_UndoLabel}"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,16,4" />
+                        <ComboBox Grid.Row="0" Grid.Column="1"
+                                  ItemsSource="{Binding UndoOptions}"
+                                  SelectedValuePath="Value"
+                                  DisplayMemberPath="DisplayName"
+                                  SelectedValue="{Binding UndoShortcut, Mode=TwoWay}"
+                                  AutomationProperties.Name="{DynamicResource Hotkeys_UndoLabel}"
+                                  Margin="0,0,0,4" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                                   Text="{DynamicResource Hotkeys_ShortcutUnavailable}"
+                                   Visibility="{Binding UndoUnavailable, Converter={StaticResource BoolToVis}}"
+                                   Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,8" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0"
+                                   Text="{DynamicResource Hotkeys_PauseLabel}"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,16,4" />
+                        <ComboBox Grid.Row="2" Grid.Column="1"
+                                  ItemsSource="{Binding PauseOptions}"
+                                  SelectedValuePath="Value"
+                                  DisplayMemberPath="DisplayName"
+                                  SelectedValue="{Binding PauseShortcut, Mode=TwoWay}"
+                                  AutomationProperties.Name="{DynamicResource Hotkeys_PauseLabel}"
+                                  Margin="0,0,0,4" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2"
+                                   Text="{DynamicResource Hotkeys_ShortcutUnavailable}"
+                                   Visibility="{Binding PauseUnavailable, Converter={StaticResource BoolToVis}}"
+                                   Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,8" />
+                    </Grid>
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

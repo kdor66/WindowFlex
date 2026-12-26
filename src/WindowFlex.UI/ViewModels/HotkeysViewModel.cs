@@ -19,6 +19,10 @@ public sealed class HotkeysViewModel : ObservableObject, IDisposable
     private bool _disposed;
 
     public IReadOnlyList<LocalizedOption<MouseButtonKind>> MouseButtonOptions { get; }
+    public IReadOnlyList<LocalizedOption<WindowFlex.Core.ModifierKeys>> UndoOptions { get; } = ShortcutOptions(HotkeySettings.UndoKey);
+    public IReadOnlyList<LocalizedOption<WindowFlex.Core.ModifierKeys>> PauseOptions { get; } = ShortcutOptions(HotkeySettings.PauseKey);
+    public bool UndoUnavailable { get; private set; }
+    public bool PauseUnavailable { get; private set; }
 
     public HotkeysViewModel(AppSettings settings, Action onSettingsChanged)
     {
@@ -115,6 +119,43 @@ public sealed class HotkeysViewModel : ObservableObject, IDisposable
         }
     }
 
+    public WindowFlex.Core.ModifierKeys UndoShortcut
+    {
+        get => _settings.Hotkeys.UndoShortcut;
+        set
+        {
+            if (_settings.Hotkeys.UndoShortcut == value) return;
+            _settings.Hotkeys.UndoShortcut = value;
+            OnPropertyChanged();
+            _onSettingsChanged();
+        }
+    }
+
+    public WindowFlex.Core.ModifierKeys PauseShortcut
+    {
+        get => _settings.Hotkeys.PauseShortcut;
+        set
+        {
+            if (_settings.Hotkeys.PauseShortcut == value) return;
+            _settings.Hotkeys.PauseShortcut = value;
+            OnPropertyChanged();
+            _onSettingsChanged();
+        }
+    }
+
+    public void SetShortcutStatus(bool undoUnavailable, bool pauseUnavailable)
+    {
+        UndoUnavailable = undoUnavailable;
+        PauseUnavailable = pauseUnavailable;
+        OnPropertyChanged(nameof(UndoUnavailable));
+        OnPropertyChanged(nameof(PauseUnavailable));
+    }
+
+    // Key names are the same in both languages; GetString returns a text that is not a resource key unchanged.
+    private static LocalizedOption<WindowFlex.Core.ModifierKeys>[] ShortcutOptions(char key) =>
+        HotkeySettings.ShortcutModifiers.Select(m => new LocalizedOption<WindowFlex.Core.ModifierKeys>(m,
+            m == WindowFlex.Core.ModifierKeys.None ? "Hotkeys_ShortcutOff" : LocalizationService.FormatShortcut(m, key))).ToArray();
+
     public bool HasModifierError
     {
         get => _hasModifierError;
@@ -184,6 +225,8 @@ public sealed class HotkeysViewModel : ObservableObject, IDisposable
             return;
 
         foreach (var opt in MouseButtonOptions)
+            opt.RefreshLocalization();
+        foreach (var opt in UndoOptions.Concat(PauseOptions))
             opt.RefreshLocalization();
 
         OnPropertyChanged(nameof(ValidationMessage));

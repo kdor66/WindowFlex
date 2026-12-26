@@ -93,6 +93,11 @@ public sealed class SettingsStore : ISettingsStore
             s.Hotkeys.Modifiers = ModifierKeys.Alt;
         if (s.Hotkeys.MoveButton == s.Hotkeys.ResizeButton)
             s.Hotkeys = new HotkeySettings { Modifiers = s.Hotkeys.Modifiers };
+        // Anything else, such as Shift alone, would take a plain letter away from every application.
+        if (!HotkeySettings.ShortcutModifiers.Contains(s.Hotkeys.UndoShortcut))
+            s.Hotkeys.UndoShortcut = ModifierKeys.Win | ModifierKeys.Alt;
+        if (!HotkeySettings.ShortcutModifiers.Contains(s.Hotkeys.PauseShortcut))
+            s.Hotkeys.PauseShortcut = ModifierKeys.Win | ModifierKeys.Alt;
         if (s.Language is not ("auto" or "en" or "tr"))
             s.Language = "auto";
 

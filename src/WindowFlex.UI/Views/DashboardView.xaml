@@ -67,6 +67,8 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="220" />
@@ -203,6 +205,40 @@
                                 Padding="12,4"
                                 Margin="0,4,0,4">
                             <TextBlock Text="{Binding DoubleClickHotkeyText}" TextWrapping="Wrap" />
+                        </Border>
+
+                        <TextBlock Grid.Row="8" Grid.Column="0"
+                                   Text="{DynamicResource Dashboard_UndoLabel}"
+                                   Visibility="{Binding UndoOn, Converter={StaticResource BoolToVis}}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,8,16,8" />
+                        <Border Grid.Row="8" Grid.Column="1"
+                                Visibility="{Binding UndoOn, Converter={StaticResource BoolToVis}}"
+                                HorizontalAlignment="Left"
+                                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="12,4"
+                                Margin="0,4,0,4">
+                            <TextBlock Text="{Binding UndoText}" TextWrapping="Wrap" />
+                        </Border>
+
+                        <TextBlock Grid.Row="9" Grid.Column="0"
+                                   Text="{DynamicResource Dashboard_PauseLabel}"
+                                   Visibility="{Binding PauseOn, Converter={StaticResource BoolToVis}}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,8,16,8" />
+                        <Border Grid.Row="9" Grid.Column="1"
+                                Visibility="{Binding PauseOn, Converter={StaticResource BoolToVis}}"
+                                HorizontalAlignment="Left"
+                                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="12,4"
+                                Margin="0,4,0,4">
+                            <TextBlock Text="{Binding PauseText}" TextWrapping="Wrap" />
                         </Border>
                     </Grid>
                     <TextBlock Text="{DynamicResource Dashboard_SnapSettingsHint}"

@@ -1,4 +1,4 @@
-# WindowFlex Test Report (1.0.0 to 1.3.0)
+# WindowFlex Test Report (1.0.0 to 1.4.0)
 
 Date: 2026-11-02. Machine: Windows 11 Pro 10.0.26300 x64, one monitor at 2560x1440, 96 DPI (100%), .NET SDK 10.0.403.
 
@@ -195,6 +195,16 @@ Tested with every application maximized. Brave ran on a throwaway profile; the u
   saw a drag and the first maximized run reported "still maximized" everywhere. It now moves through `SendInput`, as a real mouse does
   and as the desktop tests already did; with that, all title-bar drags restored the window.
 - **Not tested:** double-click with a changed move button or modifier, and on windows without a maximize button (they are left alone by design).
+### Undo and pause shortcuts (1.4.0, tested 2026-12-26)
+
+| Test | Result |
+|---|---|
+| Unit tests, 9 new. Four use a real window without mouse or keyboard input: undo after move and resize, after maximize, back to maximized, closed window | 297 of 297 passed |
+| Shortcut registration through Windows: both held while enabled, only pause held while paused, message reaches the right action, a taken combination is reported | Passed, with a separate check program |
+
+- **Not run:** the 2 new desktop tests (undo after real drags and after a double-click) and the other desktop tests, because the installed
+  WindowFlex was running. Pressing the real keys, the tray notification, undo of edge zones and undo across monitors are also untested.
+
 ## Not tested
 
 | Requirement | Status |

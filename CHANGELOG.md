@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0
+
+- Undo: Alt + Win + Z puts the last window moved, resized or maximized with WindowFlex back where it was. Pressing it again goes
+  further back, up to 20 steps. Cancelled gestures and plain clicks do not use up a step.
+- Pause: Alt + Win + P pauses and resumes WindowFlex from any application, with a tray notification. While paused, the undo
+  shortcut is released too.
+- Both shortcuts can be changed or switched off under Hotkeys, which also says when another program already owns one.
+
 ## 1.3.0
 
 - Double-click the move gesture (Alt + right mouse button by default) to maximize the window under the cursor, and again to
