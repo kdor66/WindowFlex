@@ -15,7 +15,7 @@
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>WindowFlex</Product>
     <Company>WindowFlex</Company>
-    <Copyright>Copyright (c) 2026 WindowFlex</Copyright>
+    <Copyright>Copyright (c) 2026 Kadir Ortatas</Copyright>
     <SatelliteResourceLanguages>en;tr</SatelliteResourceLanguages>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>

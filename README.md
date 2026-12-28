@@ -75,3 +75,7 @@ powershell -Command "$env:WINDOWFLEX_DESKTOP_TESTS='1'; dotnet test tests/Window
 ```
 
 Design decisions are in `docs/ARCHITECTURE.md`.
+
+## License
+
+[MIT](LICENSE)
